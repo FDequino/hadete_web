@@ -392,7 +392,6 @@ window.I18N = {
 
       "catalog.html.title": "Catálogo — Hadeté",
       "catalog.html.desc": "Catálogo Hadeté: aceite de oliva, aceitunas, pasas, nueces pecán, poroto mung y alubia, pimentón y comino orgánicos de Argentina. Lotes de origen único, cotizados por consulta.",
-      "cat.choice.eyebrow": "Primero, ¿cómo lo querés?",
       "cat.eyebrow": "Catálogo · 2026",
       "cat.h1": "Nueve posiciones, cinco líneas, un mismo marco.",
       "cat.lede": "Lotes de origen único de Argentina, trazables hasta el campo y el lote que los produjo. Cada envío sale con su certificado de análisis; precio y cantidad mínima se cotizan por consulta.",
@@ -416,7 +415,13 @@ window.I18N = {
       "cat.cta.bar": "Decinos el producto,<br>el volumen y el puerto",
       "cat.doc.title": "Catálogo · 2026",
       "cat.search.label": "Buscar productos",
-      "cat.oil.bulklink": "¿Buscás a granel o en flexitank? Escribinos."
+      "cat.sidebar.buyas": "Cómo comprar",
+      "cat.sidebar.oilbulk": "¿Buscás aceite a granel o en flexitank? Escribinos.",
+      "cat.sidebar.category": "Categoría",
+      "cat.sidebar.brand": "Marca del aceite",
+      "cat.sidebar.size": "Tamaño del aceite",
+      "cat.facet.all": "Todas",
+      "cat.facet.hadete": "Marca Hadeté"
     }
 
   }

@@ -63,7 +63,6 @@ window.CATALOG = {
       id: 'oil',
       line: 'oils',
       name: { en: 'Extra virgin olive oil', es: 'Aceite de oliva extra virgen' },
-      bulkNote: true,
       /* generic pattern: any product can carry `variants` instead of flat
          `bulk`/`retail` rows, to drill down brand → size → variety. Only
          `oil` uses it today; the other eight keep the flat rows above. */

@@ -591,7 +591,7 @@
     var gateLocked = document.getElementById('catGateLocked');
     var gateOpen = document.getElementById('catGateOpen');
 
-    var state = { line: 'all', mode: 'bulk', q: '' };
+    var state = { line: 'all', mode: 'bulk', q: '', facet: { brand: 'all', size: 'all' } };
     var pendingProduct = null;
     var UNLOCK_KEY = 'hadete-catalog-unlock';
     var unlocked = false;
@@ -683,97 +683,48 @@
         '</div></article>';
     }
 
-    /* brand → size → variety drill-down, for a product that carries
-       `variants` instead of flat `bulk`/`retail` rows (only `oil` today) */
-    var variantState = {};
-
-    function variantCard(p) {
-      var v = variantState[p.id];
-      if (!v) v = variantState[p.id] = { brand: p.variants.brands[0].id, size: p.variants.brands[0].sizes[0].id, variety: p.variants.brands[0].sizes[0].varieties[0].id };
-
-      var brand = p.variants.brands.filter(function (b) { return b.id === v.brand; })[0] || p.variants.brands[0];
-      var size = brand.sizes.filter(function (s) { return s.id === v.size; })[0] || brand.sizes[0];
-      var variety = size.varieties.filter(function (x) { return x.id === v.variety; })[0] || size.varieties[0];
-
-      var img = variety.img || size.img;
-      var alt = (variety.alt && variety.alt[LANG]) || (size.alt && size.alt[LANG]) || '';
-      var rows = [
-        ['origin', variety.origin.en, variety.origin.es],
-        ['netweight', size.netweight.en, size.netweight.es]
-      ].concat(p.variants.specCommon);
-      var valueIndex = LANG === 'es' ? 2 : 1;
-
-      function pills(items, group, activeId) {
-        return '<span class="cat-seg" role="group">' + items.map(function (it) {
-          return '<button type="button" data-group="' + group + '" data-val="' + it.id + '" aria-pressed="' + String(it.id === activeId) + '">' + it.label[LANG] + '</button>';
-        }).join('') + '</span>';
-      }
-
-      var varietyGrid = '<div class="cat-variety-grid">' + size.varieties.map(function (vr) {
-        var vrImg = vr.img || size.img;
-        return '<button class="cat-variety" type="button" data-group="variety" data-val="' + vr.id + '" aria-pressed="' + String(vr.id === variety.id) + '">' +
-          '<span class="cat-variety-ph"><img src="/assets/r/' + vrImg + '-440.jpg" alt="" loading="lazy" width="120" height="120"></span>' +
-          '<span class="cat-variety-t">' + vr.name[LANG] + '</span></button>';
-      }).join('') + '</div>';
-
-      var bulkNote = p.bulkNote ? '<p class="cat-bulk-note"><a href="mailto:sales@hadete.com?subject=' +
-        encodeURIComponent('Bulk / flexitank enquiry — ' + p.name.en) + '">' + tt('cat.oil.bulklink', 'Looking for bulk / flexitank? Write to us.') + '</a></p>' : '';
-
-      var quoteSubject = encodeURIComponent('Quote request — ' + p.name.en + ' — ' + variety.name.en + ', ' + size.label.en + ', ' + brand.label.en);
-      var trackId = p.id + '-' + brand.id + '-' + variety.id + '-' + size.id;
-
-      return '<article class="cat-card cat-card--variant" id="cat-' + p.id + '" data-line="' + p.line + '">' +
-        '<div class="cat-ph">' + photoMarkup(img, alt) + '<span class="cat-tag">' + p.variants.key[LANG] + '</span></div>' +
-        '<div class="cat-body">' +
-          '<div class="cat-line">' + lineLabel(p.line) + '</div>' +
-          '<h2>' + p.name[LANG] + '</h2>' +
-          '<div class="cat-sci">Olea europaea · ' + variety.name[LANG] + '</div>' +
-          '<div class="cat-variant-picker">' +
-            pills(p.variants.brands, 'brand', brand.id) +
-            bulkNote +
-            pills(brand.sizes, 'size', size.id) +
-            varietyGrid +
-          '</div>' +
-          quickFacts() +
-          '<details class="cat-spec"><summary>' + tt('cat.btn.spec', 'Specification') +
-            ' <span class="cat-arrow" aria-hidden="true">&#9662;</span></summary><dl>' +
-            rows.map(function (r) {
-              var val = r[valueIndex];
-              return '<div><dt>' + lbl(r[0]) + '</dt><dd' + pend(val) + '>' + val + '</dd></div>';
-            }).join('') +
-          '</dl></details>' +
-          '<div class="cat-acts">' +
-            '<a class="cat-btn cat-btn--prim" href="mailto:sales@hadete.com?subject=' + quoteSubject + '">' + tt('hero.cta', 'Request a quotation') + '</a>' +
-            '<button class="cat-btn js-cat-spec" type="button" data-id="' + trackId + '" data-pdf="' + variety.pdf + '">' +
-              (unlocked ? tt('cat.btn.download', 'Download spec') : tt('cat.btn.spec', 'Specification')) + '</button>' +
-          '</div>' +
-        '</div></article>';
-    }
-
-    function wireVariantControls(p) {
-      var root = document.getElementById('cat-' + p.id);
-      if (!root) return;
-      Array.prototype.forEach.call(root.querySelectorAll('[data-group]'), function (btn) {
-        btn.addEventListener('click', function () {
-          var group = btn.getAttribute('data-group');
-          var val = btn.getAttribute('data-val');
-          var v = variantState[p.id];
-          v[group] = val;
-          if (group === 'brand') {
-            var b = p.variants.brands.filter(function (x) { return x.id === val; })[0];
-            v.size = b.sizes[0].id;
-            v.variety = b.sizes[0].varieties[0].id;
-          } else if (group === 'size') {
-            var curBrand = p.variants.brands.filter(function (x) { return x.id === v.brand; })[0];
-            var newSize = curBrand.sizes.filter(function (x) { return x.id === val; })[0];
-            if (!newSize.varieties.some(function (x) { return x.id === v.variety; })) v.variety = newSize.varieties[0].id;
-          }
-          draw();
+    /* a product that carries `variants` (brand → size → variety) instead of
+       flat `bulk`/`retail` rows — only `oil` today — expands into one flat,
+       independent product per combination, rendered by the same card() as
+       everything else; the pattern stays generic for future products. */
+    function expandVariants(p) {
+      var out = [];
+      var common = p.variants.specCommon;
+      var key = p.variants.key;
+      p.variants.brands.forEach(function (brand) {
+        brand.sizes.forEach(function (size) {
+          size.varieties.forEach(function (variety) {
+            var rows = [
+              ['origin', variety.origin.en, variety.origin.es],
+              ['netweight', size.netweight.en, size.netweight.es]
+            ].concat(common);
+            out.push({
+              id: p.id + '-' + brand.id + '-' + variety.id + '-' + size.id,
+              line: p.line,
+              spec: true,
+              pdf: variety.pdf,
+              img: variety.img || size.img,
+              alt: variety.alt || size.alt,
+              name: {
+                en: variety.name.en + ' — ' + brand.label.en + ', ' + size.label.en,
+                es: variety.name.es + ' — ' + brand.label.es + ', ' + size.label.es
+              },
+              sci: 'Olea europaea · ' + variety.name.en,
+              key: key,
+              bulk: rows,
+              retail: rows,
+              oilBrand: brand.id,
+              oilSize: size.id
+            });
+          });
         });
       });
+      return out;
     }
 
-    function renderCard(p) { return p.variants ? variantCard(p) : card(p); }
+    var FLAT = CAT.PRODUCTS.reduce(function (acc, p) {
+      return acc.concat(p.variants ? expandVariants(p) : [p]);
+    }, []);
 
     function wireSpecButtons(root) {
       Array.prototype.forEach.call(root.querySelectorAll('.js-cat-spec'), function (b) {
@@ -794,20 +745,22 @@
       });
     }
 
-    function matchesSearch(p) {
-      if (!state.q) return true;
-      return p.name[LANG].toLowerCase().indexOf(state.q) > -1;
+    function matchesFilters(p) {
+      if (state.q && p.name[LANG].toLowerCase().indexOf(state.q) === -1) return false;
+      if (p.oilBrand && state.facet.brand !== 'all' && p.oilBrand !== state.facet.brand) return false;
+      if (p.oilSize && state.facet.size !== 'all' && p.oilSize !== state.facet.size) return false;
+      return true;
     }
 
     function draw() {
-      var main = CAT.PRODUCTS.filter(function (p) {
-        return p.line !== 'industrial' && (state.line === 'all' || state.line === p.line) && matchesSearch(p);
+      var main = FLAT.filter(function (p) {
+        return p.line !== 'industrial' && (state.line === 'all' || state.line === p.line) && matchesFilters(p);
       });
-      var procItems = CAT.PRODUCTS.filter(function (p) { return p.line === 'industrial' && matchesSearch(p); });
+      var procItems = FLAT.filter(function (p) { return p.line === 'industrial' && matchesFilters(p); });
       var showProc = (state.line === 'all' || state.line === 'industrial') && procItems.length > 0;
 
-      grid.innerHTML = main.map(renderCard).join('');
-      if (procGrid) procGrid.innerHTML = procItems.map(renderCard).join('');
+      grid.innerHTML = main.map(card).join('');
+      if (procGrid) procGrid.innerHTML = procItems.map(card).join('');
       if (proc) proc.hidden = !showProc;
       if (empty) empty.hidden = !(main.length === 0 && !showProc);
 
@@ -818,9 +771,6 @@
 
       wireSpecButtons(grid);
       if (procGrid) wireSpecButtons(procGrid);
-      main.concat(showProc ? procItems : []).forEach(function (p) {
-        if (p.variants) wireVariantControls(p);
-      });
     }
 
     function downloadSheet(info) {
@@ -849,40 +799,38 @@
       });
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.cat-chip'), function (c) {
+    Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-line]'), function (c) {
       c.addEventListener('click', function () {
         state.line = c.getAttribute('data-line');
-        Array.prototype.forEach.call(document.querySelectorAll('.cat-chip'), function (o) {
+        Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-line]'), function (o) {
           o.setAttribute('aria-pressed', String(o === c));
         });
         draw();
       });
     });
 
-    var choiceSection = document.getElementById('catChoice');
-    var browseSection = document.getElementById('catBrowse');
+    Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-group]'), function (b) {
+      b.addEventListener('click', function () {
+        var group = b.getAttribute('data-group');
+        var val = b.getAttribute('data-val');
+        state.facet[group] = val;
+        Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-group="' + group + '"]'), function (o) {
+          o.setAttribute('aria-pressed', String(o === b));
+        });
+        draw();
+      });
+    });
 
     function selectMode(mode) {
       state.mode = mode;
-      Array.prototype.forEach.call(document.querySelectorAll('.cat-seg button'), function (o) {
+      Array.prototype.forEach.call(document.querySelectorAll('.cat-seg button[data-mode]'), function (o) {
         o.setAttribute('aria-pressed', String(o.getAttribute('data-mode') === mode));
       });
       draw();
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('.cat-seg button'), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll('.cat-seg button[data-mode]'), function (b) {
       b.addEventListener('click', function () { selectMode(b.getAttribute('data-mode')); });
-    });
-
-    Array.prototype.forEach.call(document.querySelectorAll('.js-cat-choice'), function (b) {
-      b.addEventListener('click', function () {
-        selectMode(b.getAttribute('data-mode'));
-        if (choiceSection) choiceSection.hidden = true;
-        if (browseSection) {
-          browseSection.hidden = false;
-          browseSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
     });
 
     var gateForm = document.getElementById('catGateForm');
@@ -922,19 +870,11 @@
     gateSync();
     draw();
 
-    /* a link can skip straight to one side (?mode=bulk / ?mode=retail);
-       everyone else picks first, like Maniagro's Granel / Marca Privada split */
-    (function initChoice() {
+    /* a link can skip straight to one side (?mode=bulk / ?mode=retail) */
+    (function initMode() {
       var urlMode = null;
       try { urlMode = new URLSearchParams(location.search).get('mode'); } catch (e) {}
-      if (urlMode === 'bulk' || urlMode === 'retail') {
-        selectMode(urlMode);
-        if (choiceSection) choiceSection.hidden = true;
-        if (browseSection) browseSection.hidden = false;
-      } else {
-        if (choiceSection) choiceSection.hidden = false;
-        if (browseSection) browseSection.hidden = true;
-      }
+      if (urlMode === 'bulk' || urlMode === 'retail') selectMode(urlMode);
     })();
   })();
 

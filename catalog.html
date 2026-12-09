@@ -30,7 +30,7 @@
 <link as="font" crossorigin="" href="assets/fonts/tinos-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="style.css?v=20261209a" rel="stylesheet"/>
+<link href="style.css?v=20261209b" rel="stylesheet"/>
 <script defer="" src="analytics.js?v=20261026a"></script>
 </head>
 <body class="cat-page" id="top">
@@ -73,43 +73,55 @@
 <p data-i18n="cat.lede">Single-origin lots from Argentina, each traceable to the field and lot that produced it. Every item ships with its certificate of analysis; price and minimum order are quoted per enquiry.</p>
 </div></section>
 
-<section class="cat-choice" id="catChoice"><div class="shell">
-<span class="cat-eyebrow" data-i18n="cat.choice.eyebrow">First, how do you want it?</span>
-<div class="cat-choice-grid">
-<button class="cat-choice-card js-cat-choice" data-mode="bulk" type="button">
-<span class="cat-choice-t" data-i18n="l.bulk">Bulk</span>
-<span class="cat-choice-p" data-i18n="ab.m1.p">Unbranded and unpacked: flexitank or IBC for oil, 10 kg cartons for raisins, 25 kg bags or totes for mung beans. This is the format for buyers working to a specification and a price, who pack or process at their end.</span>
-</button>
-<button class="cat-choice-card js-cat-choice" data-mode="retail" type="button">
-<span class="cat-choice-t" data-i18n="cat.mode.retail">Private label</span>
-<span class="cat-choice-p" data-i18n="ab.m2.p">We pack with your label at the plant of origin, using your artwork and your regulatory copy. We handle artwork approval and the labelling requirements of the destination country. Minimum volume per SKU depends on the format.</span>
-</button>
-</div>
-</div></section>
+<div id="catBrowse">
+<div class="shell cat-search-row"><input aria-label="Search products" autocomplete="off" data-i18n-aria="cat.search.label" id="catSearch" placeholder="Search products…" type="search"/></div>
 
-<div id="catBrowse" hidden="">
-<div class="cat-bar">
-<div class="shell cat-search"><input aria-label="Search products" autocomplete="off" data-i18n-aria="cat.search.label" id="catSearch" placeholder="Search products…" type="search"/></div>
-<div class="shell cat-bar-in">
-<nav aria-label="Product lines" class="cat-chips"><div class="cat-chips-in">
-<button aria-pressed="true" class="cat-chip" data-line="all" type="button" data-i18n="cat.chip.all">All</button>
-<button aria-pressed="false" class="cat-chip" data-line="oils" type="button" data-i18n="line.oils">Olives &amp; oils</button>
-<button aria-pressed="false" class="cat-chip" data-line="nuts" type="button" data-i18n="line.nuts">Nuts &amp; dried</button>
-<button aria-pressed="false" class="cat-chip" data-line="pulses" type="button" data-i18n="line.pulses">Pulses</button>
-<button aria-pressed="false" class="cat-chip" data-line="spices" type="button" data-i18n="line.spices">Spices</button>
-<button aria-pressed="false" class="cat-chip" data-line="industrial" type="button" data-i18n="line.industrial">Industrialised</button>
-</div></nav>
-<div class="cat-modes">
-<span class="cat-count" id="catCount"></span>
-<span aria-label="Buying as" class="cat-seg" role="group">
+<div class="shell cat-browse-layout">
+<aside aria-label="Filters" class="cat-sidebar">
+
+<div class="cat-filter-group">
+<h3 class="cat-filter-h" data-i18n="cat.sidebar.buyas">Buying as</h3>
+<div aria-label="Buying as" class="cat-seg cat-seg--col" role="group">
 <button aria-pressed="true" data-mode="bulk" type="button" data-i18n="l.bulk">Bulk</button>
 <button aria-pressed="false" data-mode="retail" type="button" data-i18n="cat.mode.retail">Private label</button>
-</span>
 </div>
+<p class="cat-sidebar-note"><a data-i18n="cat.sidebar.oilbulk" href="mailto:sales@hadete.com?subject=Bulk%20%2F%20flexitank%20enquiry%20%E2%80%94%20Olive%20oil">Looking for olive oil in bulk / flexitank? Write to us.</a></p>
+</div>
+
+<div class="cat-filter-group">
+<h3 class="cat-filter-h" data-i18n="cat.sidebar.category">Category</h3>
+<nav aria-label="Product lines" class="cat-filter-list">
+<button aria-pressed="true" class="cat-fbtn" data-line="all" type="button" data-i18n="cat.chip.all">All</button>
+<button aria-pressed="false" class="cat-fbtn" data-line="oils" type="button" data-i18n="line.oils">Olives &amp; oils</button>
+<button aria-pressed="false" class="cat-fbtn" data-line="nuts" type="button" data-i18n="line.nuts">Nuts &amp; dried</button>
+<button aria-pressed="false" class="cat-fbtn" data-line="pulses" type="button" data-i18n="line.pulses">Pulses</button>
+<button aria-pressed="false" class="cat-fbtn" data-line="spices" type="button" data-i18n="line.spices">Spices</button>
+<button aria-pressed="false" class="cat-fbtn" data-line="industrial" type="button" data-i18n="line.industrial">Industrialised</button>
+</nav>
+</div>
+
+<div class="cat-filter-group">
+<h3 class="cat-filter-h" data-i18n="cat.sidebar.brand">Olive oil brand</h3>
+<div aria-label="Olive oil brand" class="cat-filter-list" role="group">
+<button aria-pressed="true" class="cat-fbtn" data-group="brand" data-val="all" type="button" data-i18n="cat.facet.all">All</button>
+<button aria-pressed="false" class="cat-fbtn" data-group="brand" data-val="hadete" type="button" data-i18n="cat.facet.hadete">Hadeté brand</button>
+<button aria-pressed="false" class="cat-fbtn" data-group="brand" data-val="retail" type="button" data-i18n="cat.mode.retail">Private label</button>
 </div>
 </div>
 
-<div class="cat-list shell" id="catList">
+<div class="cat-filter-group">
+<h3 class="cat-filter-h" data-i18n="cat.sidebar.size">Olive oil size</h3>
+<div aria-label="Olive oil size" class="cat-filter-list" role="group">
+<button aria-pressed="true" class="cat-fbtn" data-group="size" data-val="all" type="button" data-i18n="cat.facet.all">All</button>
+<button aria-pressed="false" class="cat-fbtn" data-group="size" data-val="500" type="button">500 ml</button>
+<button aria-pressed="false" class="cat-fbtn" data-group="size" data-val="250" type="button">250 ml</button>
+</div>
+</div>
+
+</aside>
+
+<div class="cat-list" id="catList">
+<span class="cat-count" id="catCount"></span>
 <div class="cat-grid" id="catGrid"></div>
 <p class="cat-empty" data-i18n="cat.empty" hidden="" id="catEmpty">Nothing in this line yet.</p>
 
@@ -118,6 +130,7 @@
 <p data-i18n="line.industrial.note">Everything else here is a crop, traceable to a field and a harvest lot. The pasta is manufactured: its guarantee comes from the plant that makes it, not from origin.</p>
 <div class="cat-grid" id="catProcGrid"></div>
 </section>
+</div>
 </div>
 
 <section class="cat-gate" id="catGate"><div class="shell"><div class="cat-gate-in">
@@ -210,8 +223,8 @@
 <a data-i18n="hero.cta" href="mailto:sales@hadete.com?subject=Catalogue%20enquiry">Request a quotation</a>
 </div>
 
-<script src="i18n.js?v=20261209a"></script>
-<script src="catalog-data.js?v=20261209a"></script>
-<script defer="" src="site.js?v=20261209a"></script>
+<script src="i18n.js?v=20261209b"></script>
+<script src="catalog-data.js?v=20261209b"></script>
+<script defer="" src="site.js?v=20261209b"></script>
 </body>
 </html>

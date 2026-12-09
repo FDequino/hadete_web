@@ -1060,15 +1060,16 @@ picture{display:contents}
 .cat-doc .shell{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
   padding-bottom:8px}
 
-/* intro — just needs to clear the 78px solid header (.site .shell), not the
-   full-viewport clearance a transparent-over-photo hero would need */
+/* intro — a short label above the tool, not a hero: just needs to clear the
+   78px solid header (.site .shell), and should get out of the way fast since
+   the search/filter/grid below it is the actual point of the page */
 .cat-intro{background:var(--arena);
-  padding:clamp(96px,16vh,120px) 0 28px}
+  padding:clamp(88px,11vh,100px) 0 20px}
 .cat-eyebrow{display:block;font-family:var(--mono);font-size:10px;font-weight:500;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--terra-txt);margin-bottom:14px}
-.cat-intro h1{font-size:clamp(28px,7.4vw,46px);line-height:1.1;color:var(--borra);
-  letter-spacing:-.02em;max-width:17ch}
-.cat-intro p{margin-top:14px;color:var(--ink-soft);font-size:16px;max-width:56ch}
+  letter-spacing:.2em;text-transform:uppercase;color:var(--terra-txt);margin-bottom:10px}
+.cat-intro h1{font-size:clamp(21px,3.4vw,28px);line-height:1.2;color:var(--borra);
+  letter-spacing:-.01em;max-width:28ch;font-weight:400}
+.cat-intro p{margin-top:8px;color:var(--ink-soft);font-size:15px;max-width:60ch}
 
 /* search: its own full-width row above the sidebar + grid */
 .cat-search-row{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.97);
@@ -1083,6 +1084,7 @@ picture{display:contents}
 /* search bar on top, filters on the left, products in the middle — same shell
    on every width; only the grid-template-columns changes at the breakpoint */
 .cat-browse-layout{display:grid;grid-template-columns:1fr;gap:28px;padding:22px var(--gutter) 0}
+.cat-browse-layout[hidden],.cat-search-row[hidden]{display:none}
 
 /* filters sit behind this toggle on a phone, so intro + search + filters
    don't push the product grid several screens down; always open at desktop */
@@ -1123,7 +1125,7 @@ picture{display:contents}
 
 /* grid + cards */
 .cat-list{min-width:0}
-.cat-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .cat-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule)}
 @media (prefers-reduced-motion:no-preference){
   .cat-card{opacity:0;transform:translateY(10px);animation:rise .4s cubic-bezier(.2,.7,.3,1) forwards}
@@ -1209,13 +1211,36 @@ picture{display:contents}
 
 .cat-empty{padding:40px 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
 
+/* single-product view: a card clicked open, not a separate page, but its
+   own URL (?p=<id>) and its own look — big photo, spec always expanded */
+.cat-detail{padding:22px var(--gutter) 60px}
+.cat-detail-back{display:inline-block;margin-bottom:18px;font-family:var(--mono);
+  font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--terra-txt);text-decoration:none}
+.cat-detail-back:hover{text-decoration:underline}
+.cat-detail-in{display:grid;grid-template-columns:1fr;gap:28px}
+.cat-detail-ph{aspect-ratio:1;background:var(--arena);overflow:hidden}
+.cat-detail-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-detail-body h1{font-size:clamp(24px,4vw,34px);font-weight:400;color:var(--borra);line-height:1.15}
+.cat-detail-spec{margin-top:18px;border-top:1px solid rgba(181,112,63,.42)}
+.cat-detail-spec>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;
+  border-top:1px solid var(--rule);font-size:15px}
+.cat-detail-spec>div:first-child{border-top:none}
+.cat-detail-spec dt{margin:0;font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--terra-txt);padding-top:3px;flex:0 0 auto}
+.cat-detail-spec dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.cat-detail-spec dd.cat-pend{color:var(--muted);font-style:italic}
+@media (min-width:760px){
+  .cat-detail-in{grid-template-columns:minmax(0,440px) 1fr;gap:48px;align-items:start}
+}
+
 body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 @media (min-width:600px){
   .cat-doc{display:block}
-  .cat-doc .shell{padding-top:clamp(96px,16vh,120px)}
-  .cat-intro{padding-top:34px}
-  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .cat-doc .shell{padding-top:clamp(88px,11vh,100px)}
+  .cat-intro{padding-top:24px}
+  .cat-grid{gap:18px}
   .cat-ph{aspect-ratio:1}
 }
 @media (min-width:980px){
@@ -1223,8 +1248,12 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .cat-filters-toggle{display:none}
   .cat-browse-layout{grid-template-columns:220px 1fr;align-items:start}
   .cat-sidebar{display:flex !important;position:sticky;top:94px;
-    max-height:calc(100vh - 110px);overflow-y:auto;margin-top:0}
-  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+    max-height:calc(100vh - 110px);overflow-y:auto;margin-top:0;
+    scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+  .cat-sidebar::-webkit-scrollbar{width:6px}
+  .cat-sidebar::-webkit-scrollbar-track{background:transparent}
+  .cat-sidebar::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+  .cat-grid{gap:20px}
   .cat-ctabar{display:none}
   .cat-gate{padding:46px 0}
   .cat-gate-in{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center}
@@ -1232,7 +1261,6 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (min-width:1280px){
   .cat-browse-layout{grid-template-columns:260px 1fr}
-  .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:620px){
   .cat-quick{gap:6px 16px}

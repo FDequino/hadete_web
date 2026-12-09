@@ -592,6 +592,9 @@
     var gateOpen = document.getElementById('catGateOpen');
     var oilFacetBrand = document.getElementById('oilFacetBrand');
     var oilFacetSize = document.getElementById('oilFacetSize');
+    var detailEl = document.getElementById('catDetail');
+    var searchRowEl = document.querySelector('.cat-search-row');
+    var browseLayoutEl = document.querySelector('.cat-browse-layout');
 
     var state = { line: 'all', mode: 'bulk', q: '', facet: { brand: 'all', size: 'all' } };
     var pendingProduct = null;
@@ -727,6 +730,9 @@
       return acc.concat(p.variants ? expandVariants(p) : [p]);
     }, []);
 
+    var FLAT_BY_ID = {};
+    FLAT.forEach(function (p) { FLAT_BY_ID[p.id] = p; });
+
     function wireSpecButtons(root) {
       Array.prototype.forEach.call(root.querySelectorAll('.js-cat-spec'), function (b) {
         b.addEventListener('click', function () {
@@ -778,7 +784,79 @@
 
       wireSpecButtons(grid);
       if (procGrid) wireSpecButtons(procGrid);
+      wireCardClicks(grid);
+      if (procGrid) wireCardClicks(procGrid);
     }
+
+    function wireCardClicks(root) {
+      Array.prototype.forEach.call(root.querySelectorAll('.cat-card'), function (el) {
+        var id = el.id.replace(/^cat-/, '');
+        Array.prototype.forEach.call(el.querySelectorAll('.cat-ph, h2'), function (hot) {
+          hot.style.cursor = 'pointer';
+          hot.addEventListener('click', function () { openDetail(id); });
+        });
+      });
+    }
+
+    function renderDetail(p) {
+      var rows = state.mode === 'bulk' ? p.bulk : p.retail;
+      var valueIndex = LANG === 'es' ? 2 : 1;
+      var quoteSubject = encodeURIComponent('Quote request — ' + p.name.en);
+      var btn;
+      if (!p.spec) {
+        btn = '<button class="cat-btn cat-btn--off" type="button" disabled>' + tt('cat.btn.prep', 'Spec in preparation') + '</button>';
+      } else {
+        btn = '<button class="cat-btn js-cat-spec" type="button" data-id="' + p.id + '" data-pdf="' + p.pdf + '">' +
+          (unlocked ? tt('cat.btn.download', 'Download spec') : tt('cat.btn.spec', 'Specification')) + '</button>';
+      }
+      return '<a class="cat-detail-back" href="catalog.html" id="catDetailBack">&larr; ' + tt('cat.detail.back', 'Back to catalogue') + '</a>' +
+        '<div class="cat-detail-in">' +
+          '<div class="cat-detail-ph">' + photoMarkup(p.img, p.alt[LANG]) + '</div>' +
+          '<div class="cat-detail-body">' +
+            '<div class="cat-line">' + lineLabel(p.line) + '</div>' +
+            '<h1>' + p.name[LANG] + '</h1>' +
+            '<div class="cat-sci">' + p.sci + '</div>' +
+            quickFacts() +
+            '<dl class="cat-detail-spec">' +
+              rows.map(function (r) {
+                var val = r[valueIndex];
+                return '<div><dt>' + lbl(r[0]) + '</dt><dd' + pend(val) + '>' + val + '</dd></div>';
+              }).join('') +
+            '</dl>' +
+            '<div class="cat-acts">' +
+              '<a class="cat-btn cat-btn--prim" href="mailto:sales@hadete.com?subject=' + quoteSubject + '">' + tt('hero.cta', 'Request a quotation') + '</a>' +
+              btn +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function openDetail(id) {
+      var p = FLAT_BY_ID[id];
+      if (!p || !detailEl) return;
+      detailEl.innerHTML = renderDetail(p);
+      wireSpecButtons(detailEl);
+      var back = document.getElementById('catDetailBack');
+      if (back) back.addEventListener('click', function (e) { e.preventDefault(); closeDetail(true); });
+      if (browseLayoutEl) browseLayoutEl.hidden = true;
+      if (searchRowEl) searchRowEl.hidden = true;
+      detailEl.hidden = false;
+      try { history.pushState({ catDetail: id }, '', '?p=' + id); } catch (e) {}
+      window.scrollTo(0, 0);
+    }
+
+    function closeDetail(pushState) {
+      if (detailEl) detailEl.hidden = true;
+      if (browseLayoutEl) browseLayoutEl.hidden = false;
+      if (searchRowEl) searchRowEl.hidden = false;
+      if (pushState) { try { history.pushState({}, '', location.pathname); } catch (e) {} }
+    }
+
+    window.addEventListener('popstate', function () {
+      var id = null;
+      try { id = new URLSearchParams(location.search).get('p'); } catch (e) {}
+      if (id && FLAT_BY_ID[id]) openDetail(id); else closeDetail(false);
+    });
 
     function downloadSheet(info) {
       if (!info || !info.pdf) return;
@@ -888,11 +966,15 @@
     gateSync();
     draw();
 
-    /* a link can skip straight to one side (?mode=bulk / ?mode=retail) */
-    (function initMode() {
-      var urlMode = null;
-      try { urlMode = new URLSearchParams(location.search).get('mode'); } catch (e) {}
+    /* a link can skip straight to one side (?mode=bulk / ?mode=retail), or
+       straight to a single product's detail (?p=<id>, set by openDetail) */
+    (function initFromUrl() {
+      var params = null;
+      try { params = new URLSearchParams(location.search); } catch (e) {}
+      var urlMode = params && params.get('mode');
       if (urlMode === 'bulk' || urlMode === 'retail') selectMode(urlMode);
+      var urlProduct = params && params.get('p');
+      if (urlProduct && FLAT_BY_ID[urlProduct]) openDetail(urlProduct);
     })();
   })();
 

@@ -421,6 +421,7 @@ window.I18N = {
       "cat.sidebar.brand": "Marca del aceite",
       "cat.sidebar.size": "Tamaño del aceite",
       "cat.sidebar.toggle": "Filtros",
+      "cat.detail.back": "Volver al catálogo",
       "cat.facet.all": "Todas",
       "cat.facet.hadete": "Marca Hadeté"
     }

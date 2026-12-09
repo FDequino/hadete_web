@@ -895,6 +895,22 @@
       });
     }
 
+    /* switching to a shorter result set otherwise leaves the viewport
+       wherever it was — past the new, shorter page — which reads as being
+       dumped at the bottom instead of at the results. Pin the sticky
+       search bar back to the top of the viewport after any filter change. */
+    function scrollToResults() {
+      var row = document.querySelector('.cat-search-row');
+      if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeFiltersPanel() {
+      if (sidebarEl && sidebarEl.classList.contains('is-open')) {
+        sidebarEl.classList.remove('is-open');
+        if (filtersToggle) filtersToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+
     Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-line]'), function (c) {
       c.addEventListener('click', function () {
         state.line = c.getAttribute('data-line');
@@ -902,6 +918,8 @@
           o.setAttribute('aria-pressed', String(o === c));
         });
         draw();
+        closeFiltersPanel();
+        scrollToResults();
       });
     });
 
@@ -914,6 +932,7 @@
           o.setAttribute('aria-pressed', String(o === b));
         });
         draw();
+        scrollToResults();
       });
     });
 
@@ -926,7 +945,10 @@
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('.cat-seg button[data-mode]'), function (b) {
-      b.addEventListener('click', function () { selectMode(b.getAttribute('data-mode')); });
+      b.addEventListener('click', function () {
+        selectMode(b.getAttribute('data-mode'));
+        scrollToResults();
+      });
     });
 
     var gateForm = document.getElementById('catGateForm');

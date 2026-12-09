@@ -1060,9 +1060,10 @@ picture{display:contents}
 .cat-doc .shell{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
   padding-bottom:8px}
 
-/* intro */
+/* intro — just needs to clear the 78px solid header (.site .shell), not the
+   full-viewport clearance a transparent-over-photo hero would need */
 .cat-intro{background:var(--arena);
-  padding:clamp(130px,20vh,170px) 0 30px}
+  padding:clamp(96px,16vh,120px) 0 28px}
 .cat-eyebrow{display:block;font-family:var(--mono);font-size:10px;font-weight:500;
   letter-spacing:.2em;text-transform:uppercase;color:var(--terra-txt);margin-bottom:14px}
 .cat-intro h1{font-size:clamp(28px,7.4vw,46px);line-height:1.1;color:var(--borra);
@@ -1083,14 +1084,26 @@ picture{display:contents}
    on every width; only the grid-template-columns changes at the breakpoint */
 .cat-browse-layout{display:grid;grid-template-columns:1fr;gap:28px;padding:22px var(--gutter) 0}
 
-.cat-sidebar{display:flex;flex-direction:column;gap:26px}
+/* filters sit behind this toggle on a phone, so intro + search + filters
+   don't push the product grid several screens down; always open at desktop */
+.cat-filters-toggle{display:flex;align-items:center;justify-content:space-between;
+  width:100%;padding:12px 14px;min-height:46px;background:#fff;border:1px solid var(--rule);
+  font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--negro);cursor:pointer}
+.cat-filters-toggle .cat-arrow{transition:transform .18s ease}
+.cat-filters-toggle[aria-expanded="true"] .cat-arrow{transform:rotate(180deg)}
+
+.cat-sidebar{display:none;flex-direction:column;gap:26px;margin-top:14px}
+.cat-sidebar.is-open{display:flex}
 .cat-filter-group{display:flex;flex-direction:column;gap:10px}
+.cat-filter-group[hidden]{display:none}
 .cat-filter-h{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.14em;
   text-transform:uppercase;color:var(--terra-txt);margin:0}
 .cat-filter-list{display:flex;flex-direction:column;gap:6px}
 .cat-fbtn{display:block;width:100%;text-align:left;font-family:var(--mono);font-size:11px;
   font-weight:500;letter-spacing:.06em;padding:10px 12px;min-height:40px;background:#fff;
-  border:1px solid var(--rule);color:var(--negro);cursor:pointer}
+  border:1px solid var(--rule);color:var(--negro);cursor:pointer;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 .cat-fbtn[aria-pressed="true"]{background:var(--negro);color:var(--paper);border-color:var(--negro)}
 .cat-sidebar-note{margin:0;font-family:var(--mono);font-size:10px;line-height:1.5}
 .cat-sidebar-note a{color:var(--terra-txt);text-decoration:underline;text-underline-offset:2px}
@@ -1098,7 +1111,8 @@ picture{display:contents}
 .cat-seg{display:flex}
 .cat-seg button{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.11em;
   text-transform:uppercase;padding:9px 14px;min-height:38px;background:none;
-  border:1px solid var(--rule);color:var(--negro);cursor:pointer}
+  border:1px solid var(--rule);color:var(--negro);cursor:pointer;
+  transition:background-color .15s ease,color .15s ease}
 .cat-seg button+button{border-left:none}
 .cat-seg button[aria-pressed="true"]{background:var(--negro);color:var(--paper);border-color:var(--negro)}
 .cat-seg--col{flex-direction:column}
@@ -1110,7 +1124,10 @@ picture{display:contents}
 /* grid + cards */
 .cat-list{min-width:0}
 .cat-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.cat-card{background:#fff;border:1px solid var(--rule)}
+.cat-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule)}
+@media (prefers-reduced-motion:no-preference){
+  .cat-card{opacity:0;transform:translateY(10px);animation:rise .4s cubic-bezier(.2,.7,.3,1) forwards}
+}
 .cat-ph{aspect-ratio:4/3;background:var(--arena);overflow:hidden;position:relative}
 .cat-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .cat-ph.cat-ph--none{display:flex;align-items:center;justify-content:center;font-family:var(--mono);
@@ -1119,7 +1136,7 @@ picture{display:contents}
 .cat-tag{position:absolute;left:0;bottom:0;background:var(--borra);color:var(--paper);
   font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.14em;
   text-transform:uppercase;padding:6px 11px}
-.cat-body{padding:18px 18px 16px}
+.cat-body{display:flex;flex-direction:column;flex:1 1 auto;padding:18px 18px 16px}
 .cat-line{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.15em;
   text-transform:uppercase;color:var(--terra-txt)}
 .cat-card h2{font-size:23px;font-weight:400;color:var(--borra);line-height:1.15;margin-top:7px}
@@ -1147,7 +1164,7 @@ picture{display:contents}
 .cat-spec dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .cat-spec dd.cat-pend{color:var(--muted);font-style:italic}
 
-.cat-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cat-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
 .cat-btn{flex:1 1 auto;text-align:center;font-family:var(--mono);font-size:10px;font-weight:500;
   letter-spacing:.13em;text-transform:uppercase;padding:14px 14px;min-height:46px;
   text-decoration:none;border:1px solid var(--negro);color:var(--negro);background:none;
@@ -1196,15 +1213,17 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 
 @media (min-width:600px){
   .cat-doc{display:block}
-  .cat-doc .shell{padding-top:clamp(130px,20vh,170px)}
+  .cat-doc .shell{padding-top:clamp(96px,16vh,120px)}
   .cat-intro{padding-top:34px}
   .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .cat-ph{aspect-ratio:1}
 }
 @media (min-width:980px){
   body.cat-page{padding-bottom:0}
+  .cat-filters-toggle{display:none}
   .cat-browse-layout{grid-template-columns:220px 1fr;align-items:start}
-  .cat-sidebar{position:sticky;top:84px}
+  .cat-sidebar{display:flex !important;position:sticky;top:94px;
+    max-height:calc(100vh - 110px);overflow-y:auto;margin-top:0}
   .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .cat-ctabar{display:none}
   .cat-gate{padding:46px 0}

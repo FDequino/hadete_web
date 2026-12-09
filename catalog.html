@@ -30,7 +30,7 @@
 <link as="font" crossorigin="" href="assets/fonts/tinos-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="style.css?v=20261209b" rel="stylesheet"/>
+<link href="style.css?v=20261209c" rel="stylesheet"/>
 <script defer="" src="analytics.js?v=20261026a"></script>
 </head>
 <body class="cat-page" id="top">
@@ -69,15 +69,18 @@
 <main class="cat-main" id="main">
 <section class="cat-intro"><div class="shell">
 <span class="cat-eyebrow" data-i18n="cat.eyebrow">Catalogue · 2026</span>
-<h1 data-i18n="cat.h1">Nine positions, five lines, one framework.</h1>
-<p data-i18n="cat.lede">Single-origin lots from Argentina, each traceable to the field and lot that produced it. Every item ships with its certificate of analysis; price and minimum order are quoted per enquiry.</p>
+<h1 data-i18n="cat.h1">Search, filter, find it.</h1>
+<p data-i18n="cat.lede">Single-origin lots from Argentina, each traceable to the field and lot that produced it. Filter by category, brand or size, or just search by name. Every item ships with its certificate of analysis; price and minimum order are quoted per enquiry.</p>
 </div></section>
 
 <div id="catBrowse">
 <div class="shell cat-search-row"><input aria-label="Search products" autocomplete="off" data-i18n-aria="cat.search.label" id="catSearch" placeholder="Search products…" type="search"/></div>
 
 <div class="shell cat-browse-layout">
-<aside aria-label="Filters" class="cat-sidebar">
+<button aria-controls="catSidebar" aria-expanded="false" class="cat-filters-toggle" id="catFiltersToggle" type="button">
+<span data-i18n="cat.sidebar.toggle">Filters</span> <span aria-hidden="true" class="cat-arrow">&#9662;</span>
+</button>
+<aside aria-label="Filters" class="cat-sidebar" id="catSidebar">
 
 <div class="cat-filter-group">
 <h3 class="cat-filter-h" data-i18n="cat.sidebar.buyas">Buying as</h3>
@@ -100,7 +103,7 @@
 </nav>
 </div>
 
-<div class="cat-filter-group">
+<div class="cat-filter-group" id="oilFacetBrand">
 <h3 class="cat-filter-h" data-i18n="cat.sidebar.brand">Olive oil brand</h3>
 <div aria-label="Olive oil brand" class="cat-filter-list" role="group">
 <button aria-pressed="true" class="cat-fbtn" data-group="brand" data-val="all" type="button" data-i18n="cat.facet.all">All</button>
@@ -109,7 +112,7 @@
 </div>
 </div>
 
-<div class="cat-filter-group">
+<div class="cat-filter-group" id="oilFacetSize">
 <h3 class="cat-filter-h" data-i18n="cat.sidebar.size">Olive oil size</h3>
 <div aria-label="Olive oil size" class="cat-filter-list" role="group">
 <button aria-pressed="true" class="cat-fbtn" data-group="size" data-val="all" type="button" data-i18n="cat.facet.all">All</button>
@@ -223,8 +226,8 @@
 <a data-i18n="hero.cta" href="mailto:sales@hadete.com?subject=Catalogue%20enquiry">Request a quotation</a>
 </div>
 
-<script src="i18n.js?v=20261209b"></script>
-<script src="catalog-data.js?v=20261209b"></script>
-<script defer="" src="site.js?v=20261209b"></script>
+<script src="i18n.js?v=20261209c"></script>
+<script src="catalog-data.js?v=20261209c"></script>
+<script defer="" src="site.js?v=20261209c"></script>
 </body>
 </html>

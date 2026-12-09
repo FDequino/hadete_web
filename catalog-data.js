@@ -67,7 +67,6 @@ window.CATALOG = {
          `bulk`/`retail` rows, to drill down brand → size → variety. Only
          `oil` uses it today; the other eight keep the flat rows above. */
       variants: {
-        key: { en: 'Acidity ≤ 0.4 %', es: 'Acidez ≤ 0,4 %' },
         /* rows true for every brand/size/variety combination — only origin
            and net weight change below, per variety and per size */
         specCommon: [

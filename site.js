@@ -590,6 +590,8 @@
     var countEl = document.getElementById('catCount');
     var gateLocked = document.getElementById('catGateLocked');
     var gateOpen = document.getElementById('catGateOpen');
+    var oilFacetBrand = document.getElementById('oilFacetBrand');
+    var oilFacetSize = document.getElementById('oilFacetSize');
 
     var state = { line: 'all', mode: 'bulk', q: '', facet: { brand: 'all', size: 'all' } };
     var pendingProduct = null;
@@ -690,7 +692,6 @@
     function expandVariants(p) {
       var out = [];
       var common = p.variants.specCommon;
-      var key = p.variants.key;
       p.variants.brands.forEach(function (brand) {
         brand.sizes.forEach(function (size) {
           size.varieties.forEach(function (variety) {
@@ -710,7 +711,7 @@
                 es: variety.name.es + ' — ' + brand.label.es + ', ' + size.label.es
               },
               sci: 'Olea europaea · ' + variety.name.en,
-              key: key,
+              key: variety.name,
               bulk: rows,
               retail: rows,
               oilBrand: brand.id,
@@ -753,6 +754,12 @@
     }
 
     function draw() {
+      /* the oil-only facets would otherwise sit there doing nothing while
+         browsing an unrelated category, which reads as "the filters are broken" */
+      var showOilFacets = state.line === 'all' || state.line === 'oils';
+      if (oilFacetBrand) oilFacetBrand.hidden = !showOilFacets;
+      if (oilFacetSize) oilFacetSize.hidden = !showOilFacets;
+
       var main = FLAT.filter(function (p) {
         return p.line !== 'industrial' && (state.line === 'all' || state.line === p.line) && matchesFilters(p);
       });
@@ -796,6 +803,17 @@
       searchInput.addEventListener('input', function () {
         state.q = searchInput.value.trim().toLowerCase();
         draw();
+      });
+    }
+
+    /* filters sit behind a toggle on a phone (so the grid isn't pushed far
+       below the fold); always open at desktop width regardless of this */
+    var filtersToggle = document.getElementById('catFiltersToggle');
+    var sidebarEl = document.getElementById('catSidebar');
+    if (filtersToggle && sidebarEl) {
+      filtersToggle.addEventListener('click', function () {
+        var open = sidebarEl.classList.toggle('is-open');
+        filtersToggle.setAttribute('aria-expanded', String(open));
       });
     }
 

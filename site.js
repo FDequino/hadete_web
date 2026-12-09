@@ -591,7 +591,7 @@
     var gateLocked = document.getElementById('catGateLocked');
     var gateOpen = document.getElementById('catGateOpen');
 
-    var state = { line: 'all', mode: 'bulk' };
+    var state = { line: 'all', mode: 'bulk', q: '' };
     var pendingProduct = null;
     var UNLOCK_KEY = 'hadete-catalog-unlock';
     var unlocked = false;
@@ -635,11 +635,14 @@
     }
 
     function photo(p) {
+      return photoMarkup(p.img, p.alt[LANG]);
+    }
+
+    function photoMarkup(img, alt) {
       /* root-absolute: this same markup renders at both /catalog.html and
          /es/catalog.html, and a page-relative path would break on the second */
-      var base = '/assets/r/' + p.img;
+      var base = '/assets/r/' + img;
       var sizes = '(max-width:599px) 100vw, (max-width:979px) 50vw, 33vw';
-      var alt = p.alt[LANG];
       return '<picture>' +
         '<source type="image/avif" sizes="' + sizes + '" srcset="' + base + '-440.avif 440w, ' + base + '-700.avif 700w, ' + base + '-900.avif 900w">' +
         '<source type="image/webp" sizes="' + sizes + '" srcset="' + base + '-440.webp 440w, ' + base + '-700.webp 700w, ' + base + '-900.webp 900w">' +
@@ -655,7 +658,7 @@
       if (!p.spec) {
         btn = '<button class="cat-btn cat-btn--off" type="button" disabled>' + tt('cat.btn.prep', 'Spec in preparation') + '</button>';
       } else {
-        btn = '<button class="cat-btn js-cat-spec" type="button" data-id="' + p.id + '">' +
+        btn = '<button class="cat-btn js-cat-spec" type="button" data-id="' + p.id + '" data-pdf="' + p.pdf + '">' +
           (unlocked ? tt('cat.btn.download', 'Download spec') : tt('cat.btn.spec', 'Specification')) + '</button>';
       }
       var quoteSubject = encodeURIComponent('Quote request — ' + p.name.en);
@@ -680,12 +683,104 @@
         '</div></article>';
     }
 
+    /* brand → size → variety drill-down, for a product that carries
+       `variants` instead of flat `bulk`/`retail` rows (only `oil` today) */
+    var variantState = {};
+
+    function variantCard(p) {
+      var v = variantState[p.id];
+      if (!v) v = variantState[p.id] = { brand: p.variants.brands[0].id, size: p.variants.brands[0].sizes[0].id, variety: p.variants.brands[0].sizes[0].varieties[0].id };
+
+      var brand = p.variants.brands.filter(function (b) { return b.id === v.brand; })[0] || p.variants.brands[0];
+      var size = brand.sizes.filter(function (s) { return s.id === v.size; })[0] || brand.sizes[0];
+      var variety = size.varieties.filter(function (x) { return x.id === v.variety; })[0] || size.varieties[0];
+
+      var img = variety.img || size.img;
+      var alt = (variety.alt && variety.alt[LANG]) || (size.alt && size.alt[LANG]) || '';
+      var rows = [
+        ['origin', variety.origin.en, variety.origin.es],
+        ['netweight', size.netweight.en, size.netweight.es]
+      ].concat(p.variants.specCommon);
+      var valueIndex = LANG === 'es' ? 2 : 1;
+
+      function pills(items, group, activeId) {
+        return '<span class="cat-seg" role="group">' + items.map(function (it) {
+          return '<button type="button" data-group="' + group + '" data-val="' + it.id + '" aria-pressed="' + String(it.id === activeId) + '">' + it.label[LANG] + '</button>';
+        }).join('') + '</span>';
+      }
+
+      var varietyGrid = '<div class="cat-variety-grid">' + size.varieties.map(function (vr) {
+        var vrImg = vr.img || size.img;
+        return '<button class="cat-variety" type="button" data-group="variety" data-val="' + vr.id + '" aria-pressed="' + String(vr.id === variety.id) + '">' +
+          '<span class="cat-variety-ph"><img src="/assets/r/' + vrImg + '-440.jpg" alt="" loading="lazy" width="120" height="120"></span>' +
+          '<span class="cat-variety-t">' + vr.name[LANG] + '</span></button>';
+      }).join('') + '</div>';
+
+      var bulkNote = p.bulkNote ? '<p class="cat-bulk-note"><a href="mailto:sales@hadete.com?subject=' +
+        encodeURIComponent('Bulk / flexitank enquiry — ' + p.name.en) + '">' + tt('cat.oil.bulklink', 'Looking for bulk / flexitank? Write to us.') + '</a></p>' : '';
+
+      var quoteSubject = encodeURIComponent('Quote request — ' + p.name.en + ' — ' + variety.name.en + ', ' + size.label.en + ', ' + brand.label.en);
+      var trackId = p.id + '-' + brand.id + '-' + variety.id + '-' + size.id;
+
+      return '<article class="cat-card cat-card--variant" id="cat-' + p.id + '" data-line="' + p.line + '">' +
+        '<div class="cat-ph">' + photoMarkup(img, alt) + '<span class="cat-tag">' + p.variants.key[LANG] + '</span></div>' +
+        '<div class="cat-body">' +
+          '<div class="cat-line">' + lineLabel(p.line) + '</div>' +
+          '<h2>' + p.name[LANG] + '</h2>' +
+          '<div class="cat-sci">Olea europaea · ' + variety.name[LANG] + '</div>' +
+          '<div class="cat-variant-picker">' +
+            pills(p.variants.brands, 'brand', brand.id) +
+            bulkNote +
+            pills(brand.sizes, 'size', size.id) +
+            varietyGrid +
+          '</div>' +
+          quickFacts() +
+          '<details class="cat-spec"><summary>' + tt('cat.btn.spec', 'Specification') +
+            ' <span class="cat-arrow" aria-hidden="true">&#9662;</span></summary><dl>' +
+            rows.map(function (r) {
+              var val = r[valueIndex];
+              return '<div><dt>' + lbl(r[0]) + '</dt><dd' + pend(val) + '>' + val + '</dd></div>';
+            }).join('') +
+          '</dl></details>' +
+          '<div class="cat-acts">' +
+            '<a class="cat-btn cat-btn--prim" href="mailto:sales@hadete.com?subject=' + quoteSubject + '">' + tt('hero.cta', 'Request a quotation') + '</a>' +
+            '<button class="cat-btn js-cat-spec" type="button" data-id="' + trackId + '" data-pdf="' + variety.pdf + '">' +
+              (unlocked ? tt('cat.btn.download', 'Download spec') : tt('cat.btn.spec', 'Specification')) + '</button>' +
+          '</div>' +
+        '</div></article>';
+    }
+
+    function wireVariantControls(p) {
+      var root = document.getElementById('cat-' + p.id);
+      if (!root) return;
+      Array.prototype.forEach.call(root.querySelectorAll('[data-group]'), function (btn) {
+        btn.addEventListener('click', function () {
+          var group = btn.getAttribute('data-group');
+          var val = btn.getAttribute('data-val');
+          var v = variantState[p.id];
+          v[group] = val;
+          if (group === 'brand') {
+            var b = p.variants.brands.filter(function (x) { return x.id === val; })[0];
+            v.size = b.sizes[0].id;
+            v.variety = b.sizes[0].varieties[0].id;
+          } else if (group === 'size') {
+            var curBrand = p.variants.brands.filter(function (x) { return x.id === v.brand; })[0];
+            var newSize = curBrand.sizes.filter(function (x) { return x.id === val; })[0];
+            if (!newSize.varieties.some(function (x) { return x.id === v.variety; })) v.variety = newSize.varieties[0].id;
+          }
+          draw();
+        });
+      });
+    }
+
+    function renderCard(p) { return p.variants ? variantCard(p) : card(p); }
+
     function wireSpecButtons(root) {
       Array.prototype.forEach.call(root.querySelectorAll('.js-cat-spec'), function (b) {
         b.addEventListener('click', function () {
-          var id = b.getAttribute('data-id');
-          if (unlocked) { downloadSheet(id); return; }
-          pendingProduct = id;
+          var info = { id: b.getAttribute('data-id'), pdf: b.getAttribute('data-pdf') };
+          if (unlocked) { downloadSheet(info); return; }
+          pendingProduct = info;
           var gateBtn = document.getElementById('catGateBtn');
           if (gateBtn) {
             gateBtn.setAttribute('data-i18n', 'cat.gate.btn.view');
@@ -699,15 +794,20 @@
       });
     }
 
+    function matchesSearch(p) {
+      if (!state.q) return true;
+      return p.name[LANG].toLowerCase().indexOf(state.q) > -1;
+    }
+
     function draw() {
       var main = CAT.PRODUCTS.filter(function (p) {
-        return p.line !== 'industrial' && (state.line === 'all' || state.line === p.line);
+        return p.line !== 'industrial' && (state.line === 'all' || state.line === p.line) && matchesSearch(p);
       });
-      var procItems = CAT.PRODUCTS.filter(function (p) { return p.line === 'industrial'; });
-      var showProc = state.line === 'all' || state.line === 'industrial';
+      var procItems = CAT.PRODUCTS.filter(function (p) { return p.line === 'industrial' && matchesSearch(p); });
+      var showProc = (state.line === 'all' || state.line === 'industrial') && procItems.length > 0;
 
-      grid.innerHTML = main.map(card).join('');
-      if (procGrid) procGrid.innerHTML = procItems.map(card).join('');
+      grid.innerHTML = main.map(renderCard).join('');
+      if (procGrid) procGrid.innerHTML = procItems.map(renderCard).join('');
       if (proc) proc.hidden = !showProc;
       if (empty) empty.hidden = !(main.length === 0 && !showProc);
 
@@ -718,13 +818,15 @@
 
       wireSpecButtons(grid);
       if (procGrid) wireSpecButtons(procGrid);
+      main.concat(showProc ? procItems : []).forEach(function (p) {
+        if (p.variants) wireVariantControls(p);
+      });
     }
 
-    function downloadSheet(id) {
-      var p = CAT.PRODUCTS.filter(function (x) { return x.id === id; })[0];
-      if (!p || !p.pdf) return;
-      if (window.hadeteTrack) window.hadeteTrack('download_datasheet', { product: id, language: document.documentElement.lang });
-      window.open(p.pdf, '_blank', 'noopener');
+    function downloadSheet(info) {
+      if (!info || !info.pdf) return;
+      if (window.hadeteTrack) window.hadeteTrack('download_datasheet', { product: info.id, language: document.documentElement.lang });
+      window.open(info.pdf, '_blank', 'noopener');
     }
 
     function gateSync() {
@@ -737,6 +839,14 @@
       try { localStorage.setItem(UNLOCK_KEY, v ? '1' : '0'); } catch (e) {}
       gateSync();
       draw();
+    }
+
+    var searchInput = document.getElementById('catSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        state.q = searchInput.value.trim().toLowerCase();
+        draw();
+      });
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('.cat-chip'), function (c) {
@@ -791,7 +901,7 @@
           body: JSON.stringify({
             name: name,
             email: email,
-            product: pendingProduct || '',
+            product: (pendingProduct && pendingProduct.id) || '',
             language: document.documentElement.lang,
             source: 'catalog'
           })

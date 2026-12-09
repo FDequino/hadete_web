@@ -20,7 +20,8 @@ catalog-data.js  los nueve productos del catálogo, bilingüe, solo para catalog
 site.js          header, menú, idioma, calendario, mapas, pestañas, animaciones, catálogo
 analytics.js     GA4, Google Ads, Meta Pixel, LinkedIn — GA4 cargado, el resto vacío
 assets/          fotos responsive (r/), originales (_source/, gitignored), logos SVG
-docs/            las nueve fichas técnicas en PDF — públicas por diseño, disallowed en robots.txt
+docs/            fichas técnicas en PDF (nueve productos, veinte más del aceite por
+                 marca/tamaño/varietal) — públicas por diseño, disallowed en robots.txt
 es/              versiones en español (generadas por build-es.py)
 robots.txt · sitemap.xml
 favicon* · og-image.jpg · site.webmanifest   → van en la raíz del dominio
@@ -53,6 +54,28 @@ sus PDF en `docs/` existen pero llegaron con la mayoría de los campos sin compl
 (verificado abriendo los dos PDF — el de comino dice literalmente "this sheet is the
 most incomplete of the nine. It should not be sent to a buyer until they are filled
 in").
+
+**Aceite de oliva es distinto a los otros ocho:** no es una tarjeta plana, es una
+navegación en capas — marca (Hadeté / marca privada) → tamaño (500 / 250 ml) →
+varietal (Picual, Arbequina, Arbosana, Koroneiki, Blend) — definida en
+`CATALOG.PRODUCTS[].variants` dentro de `catalog-data.js` y dibujada por
+`variantCard()` en `site.js` (el patrón es genérico: cualquier producto futuro puede
+sumar `variants` en vez de las filas planas `bulk`/`retail`). El paso global
+Granel/Marca privada sigue existiendo para los otros ocho productos exactamente
+igual que antes; el aceite no participa de ese toggle, tiene el suyo propio, y deja
+un link chico ("¿Buscás a granel?") para quien busca flexitank/IBC.
+
+Las 20 fichas técnicas del aceite (`docs/olive-oil-{hadete,privada}-<varietal>-<tamaño>.pdf`)
+están generadas, no escritas a mano: mismo diseño que la ficha original, con el
+varietal y el origen que sí están confirmados (los mismos que dice cada etiqueta),
+y el resto de los campos (acidez, peróxidos, K232/K270, términos comerciales)
+copiados sin cambios porque no son dato que varíe por varietal y no hay valores
+nuevos para esos campos. El `docs/olive-oil.pdf` original queda huérfano pero
+intacto por si hay links viejos circulando. Para regenerarlas después de cambiar un
+dato real, el script y la plantilla HTML no quedaron en el repo (se armaron en una
+carpeta de trabajo aparte); rehacer el mismo patrón con Playwright si hace falta.
+Falta fotografía real del formato de 250 ml de marca Hadeté: hoy reutiliza la foto
+de 500 ml de cada varietal.
 
 **Versionado de assets:** los `<link>/<script>` de `style.css`, `site.js`, `i18n.js`
 y `analytics.js` llevan `?v=AAAAMMDD`. Los estáticos se cachean 7 días, así que al

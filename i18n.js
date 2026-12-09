@@ -226,7 +226,6 @@ window.I18N = {
       "l.process": "Proceso",
       "l.semolina": "Sémola",
       "l.case": "Caja",
-      "l.giftformat": "Formato regalo",
       "l.addedsugar": "Azúcar agregada",
       "l.moq": "Cantidad mínima",
       "l.incoterm": "Incoterm",
@@ -415,7 +414,9 @@ window.I18N = {
       "cat.gate.btn.view": "Ver ficha",
       "cat.gate.note": "Solo lo usamos para mandarte las fichas y responder tu consulta.",
       "cat.cta.bar": "Decinos el producto,<br>el volumen y el puerto",
-      "cat.doc.title": "Catálogo · 2026"
+      "cat.doc.title": "Catálogo · 2026",
+      "cat.search.label": "Buscar productos",
+      "cat.oil.bulklink": "¿Buscás a granel o en flexitank? Escribinos."
     }
 
   }

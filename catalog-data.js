@@ -52,7 +52,6 @@ window.CATALOG = {
     process: 'Process',
     semolina: 'Semolina',
     case: 'Case',
-    giftformat: 'Gift format',
     addedsugar: 'Added sugar',
     moq: 'MOQ',
     incoterm: 'Incoterm',
@@ -63,28 +62,113 @@ window.CATALOG = {
     {
       id: 'oil',
       line: 'oils',
-      pdf: '/docs/olive-oil.pdf',
-      spec: true,
-      img: 'prod-aceite-v3',
-      alt: { en: 'Bottle of Hadeté extra virgin olive oil', es: 'Botella de aceite de oliva extra virgen Hadeté' },
       name: { en: 'Extra virgin olive oil', es: 'Aceite de oliva extra virgen' },
-      sci: 'Olea europaea · Arauco, Arbequina',
-      key: { en: 'Acidity ≤ 0.4 %', es: 'Acidez ≤ 0,4 %' },
-      bulk: [
-        ['origin', 'San Juan · La Rioja · Catamarca', 'San Juan · La Rioja · Catamarca'],
-        ['acidity', '≤ 0.4 %', '≤ 0,4 %'],
-        ['extraction', 'Cold, within 6 h of harvest', 'En frío, dentro de las 6 h de cosecha'],
-        ['bulk', 'Flexitank · IBC', 'Flexitank · IBC'],
-        ['hscode', '1509.20', '1509.20']
-      ],
-      retail: [
-        ['origin', 'San Juan · La Rioja · Catamarca', 'San Juan · La Rioja · Catamarca'],
-        ['acidity', '≤ 0.4 %', '≤ 0,4 %'],
-        ['netweight', '500 ml tin · 500 ml glass', 'Lata de 500 ml · Vidrio de 500 ml'],
-        ['giftformat', '250 ml cruet', 'Vinagrera de 250 ml'],
-        ['unitspercase', 'To confirm', 'A confirmar'],
-        ['shelflife', '24 months', '24 meses']
-      ]
+      bulkNote: true,
+      /* generic pattern: any product can carry `variants` instead of flat
+         `bulk`/`retail` rows, to drill down brand → size → variety. Only
+         `oil` uses it today; the other eight keep the flat rows above. */
+      variants: {
+        key: { en: 'Acidity ≤ 0.4 %', es: 'Acidez ≤ 0,4 %' },
+        /* rows true for every brand/size/variety combination — only origin
+           and net weight change below, per variety and per size */
+        specCommon: [
+          ['acidity', '≤ 0.4 %', '≤ 0,4 %'],
+          ['extraction', 'Cold, within 6 h of harvest', 'En frío, dentro de las 6 h de cosecha'],
+          ['unitspercase', 'To confirm', 'A confirmar'],
+          ['shelflife', '24 months', '24 meses'],
+          ['hscode', '1509.20', '1509.20']
+        ],
+        brands: [
+          {
+            id: 'hadete',
+            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml dark glass', es: 'Vidrio oscuro de 500 ml' },
+                varieties: [
+                  { id: 'picual', name: { en: 'Picual', es: 'Picual' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' },
+                    img: 'prod-aceite-hadete-picual', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Picual', es: 'Botella de aceite de oliva extra virgen Hadeté, Picual' },
+                    pdf: '/docs/olive-oil-hadete-picual-500.pdf' },
+                  { id: 'arbequina', name: { en: 'Arbequina', es: 'Arbequina' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' },
+                    img: 'prod-aceite-hadete-arbequina', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Arbequina', es: 'Botella de aceite de oliva extra virgen Hadeté, Arbequina' },
+                    pdf: '/docs/olive-oil-hadete-arbequina-500.pdf' },
+                  { id: 'arbosana', name: { en: 'Arbosana', es: 'Arbosana' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' },
+                    img: 'prod-aceite-hadete-arbosana', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Arbosana', es: 'Botella de aceite de oliva extra virgen Hadeté, Arbosana' },
+                    pdf: '/docs/olive-oil-hadete-arbosana-500.pdf' },
+                  { id: 'koroneiki', name: { en: 'Koroneiki', es: 'Koroneiki' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' },
+                    img: 'prod-aceite-hadete-koroneiki', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Koroneiki', es: 'Botella de aceite de oliva extra virgen Hadeté, Koroneiki' },
+                    pdf: '/docs/olive-oil-hadete-koroneiki-500.pdf' },
+                  { id: 'blend', name: { en: 'Blend', es: 'Blend' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' },
+                    img: 'prod-aceite-hadete-blend', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Blend', es: 'Botella de aceite de oliva extra virgen Hadeté, Blend' },
+                    pdf: '/docs/olive-oil-hadete-blend-500.pdf' }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml cruet', es: 'Vinagrera de 250 ml' },
+                /* same five varieties; no 250 ml photoshoot yet, so each one
+                   reuses its 500 ml bottle photo until real photography exists */
+                varieties: [
+                  { id: 'picual', name: { en: 'Picual', es: 'Picual' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' },
+                    img: 'prod-aceite-hadete-picual', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Picual', es: 'Botella de aceite de oliva extra virgen Hadeté, Picual' },
+                    pdf: '/docs/olive-oil-hadete-picual-250.pdf' },
+                  { id: 'arbequina', name: { en: 'Arbequina', es: 'Arbequina' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' },
+                    img: 'prod-aceite-hadete-arbequina', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Arbequina', es: 'Botella de aceite de oliva extra virgen Hadeté, Arbequina' },
+                    pdf: '/docs/olive-oil-hadete-arbequina-250.pdf' },
+                  { id: 'arbosana', name: { en: 'Arbosana', es: 'Arbosana' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' },
+                    img: 'prod-aceite-hadete-arbosana', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Arbosana', es: 'Botella de aceite de oliva extra virgen Hadeté, Arbosana' },
+                    pdf: '/docs/olive-oil-hadete-arbosana-250.pdf' },
+                  { id: 'koroneiki', name: { en: 'Koroneiki', es: 'Koroneiki' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' },
+                    img: 'prod-aceite-hadete-koroneiki', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Koroneiki', es: 'Botella de aceite de oliva extra virgen Hadeté, Koroneiki' },
+                    pdf: '/docs/olive-oil-hadete-koroneiki-250.pdf' },
+                  { id: 'blend', name: { en: 'Blend', es: 'Blend' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' },
+                    img: 'prod-aceite-hadete-blend', alt: { en: 'Bottle of Hadeté extra virgin olive oil, Blend', es: 'Botella de aceite de oliva extra virgen Hadeté, Blend' },
+                    pdf: '/docs/olive-oil-hadete-blend-250.pdf' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'retail',
+            label: { en: 'Private label', es: 'Marca privada' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml dark glass', es: 'Vidrio oscuro de 500 ml' },
+                /* the bottle ships unlabelled either way, so one photo covers
+                   all five varieties at this size */
+                img: 'prod-aceite-privada-500',
+                alt: { en: 'Unlabelled 500 ml bottle, ready for your own label', es: 'Botella de 500 ml sin etiquetar, lista para tu marca' },
+                varieties: [
+                  { id: 'picual', name: { en: 'Picual', es: 'Picual' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' }, pdf: '/docs/olive-oil-privada-picual-500.pdf' },
+                  { id: 'arbequina', name: { en: 'Arbequina', es: 'Arbequina' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' }, pdf: '/docs/olive-oil-privada-arbequina-500.pdf' },
+                  { id: 'arbosana', name: { en: 'Arbosana', es: 'Arbosana' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-arbosana-500.pdf' },
+                  { id: 'koroneiki', name: { en: 'Koroneiki', es: 'Koroneiki' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-koroneiki-500.pdf' },
+                  { id: 'blend', name: { en: 'Blend', es: 'Blend' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-blend-500.pdf' }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml cruet', es: 'Vinagrera de 250 ml' },
+                img: 'prod-aceite-privada-250',
+                alt: { en: 'Unlabelled 250 ml bottle, ready for your own label', es: 'Botella de 250 ml sin etiquetar, lista para tu marca' },
+                varieties: [
+                  { id: 'picual', name: { en: 'Picual', es: 'Picual' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' }, pdf: '/docs/olive-oil-privada-picual-250.pdf' },
+                  { id: 'arbequina', name: { en: 'Arbequina', es: 'Arbequina' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' }, pdf: '/docs/olive-oil-privada-arbequina-250.pdf' },
+                  { id: 'arbosana', name: { en: 'Arbosana', es: 'Arbosana' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-arbosana-250.pdf' },
+                  { id: 'koroneiki', name: { en: 'Koroneiki', es: 'Koroneiki' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-koroneiki-250.pdf' },
+                  { id: 'blend', name: { en: 'Blend', es: 'Blend' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-blend-250.pdf' }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       id: 'greenolives',

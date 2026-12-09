@@ -590,13 +590,17 @@
     var countEl = document.getElementById('catCount');
     var gateLocked = document.getElementById('catGateLocked');
     var gateOpen = document.getElementById('catGateOpen');
-    var oilFacetBrand = document.getElementById('oilFacetBrand');
     var oilFacetSize = document.getElementById('oilFacetSize');
     var detailEl = document.getElementById('catDetail');
     var searchRowEl = document.querySelector('.cat-search-row');
     var browseLayoutEl = document.querySelector('.cat-browse-layout');
 
-    var state = { line: 'all', mode: 'bulk', q: '', facet: { brand: 'all', size: 'all' } };
+    /* "how do you want it" is one control for the whole catalogue: bulk
+       (the other eight products, in bulk terms — the oil line has no bulk
+       SKU of its own, see the sidebar note) or one of the two oil brands
+       (which also switches the other eight to their retail/packed terms,
+       since there's no separate branding for those today) */
+    var state = { line: 'all', mode: 'hadete', q: '', facet: { size: 'all' } };
     var pendingProduct = null;
     var UNLOCK_KEY = 'hadete-catalog-unlock';
     var unlocked = false;
@@ -754,16 +758,19 @@
 
     function matchesFilters(p) {
       if (state.q && p.name[LANG].toLowerCase().indexOf(state.q) === -1) return false;
-      if (p.oilBrand && state.facet.brand !== 'all' && p.oilBrand !== state.facet.brand) return false;
+      if (p.oilBrand) {
+        /* "Bulk" has no oil SKU in this catalogue (see the sidebar note) */
+        if (state.mode === 'bulk') return false;
+        if (p.oilBrand !== state.mode) return false;
+      }
       if (p.oilSize && state.facet.size !== 'all' && p.oilSize !== state.facet.size) return false;
       return true;
     }
 
     function draw() {
-      /* the oil-only facets would otherwise sit there doing nothing while
+      /* the oil-only size facet would otherwise sit there doing nothing while
          browsing an unrelated category, which reads as "the filters are broken" */
       var showOilFacets = state.line === 'all' || state.line === 'oils';
-      if (oilFacetBrand) oilFacetBrand.hidden = !showOilFacets;
       if (oilFacetSize) oilFacetSize.hidden = !showOilFacets;
 
       var main = FLAT.filter(function (p) {
@@ -900,8 +907,12 @@
        dumped at the bottom instead of at the results. Pin the sticky
        search bar back to the top of the viewport after any filter change. */
     function scrollToResults() {
-      var row = document.querySelector('.cat-search-row');
-      if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      /* targets #catBrowse itself, not the sticky search bar inside it —
+         once a sticky element is actually stuck, its own bounding rect sits
+         at the viewport top regardless of real scroll position, so asking
+         a sticky element to scrollIntoView can look like a no-op */
+      var el = document.getElementById('catBrowse');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function closeFiltersPanel() {

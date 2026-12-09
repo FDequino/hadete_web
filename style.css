@@ -1060,42 +1060,42 @@ picture{display:contents}
 .cat-doc .shell{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
   padding-bottom:8px}
 
-/* intro — a short label above the tool, not a hero: just needs to clear the
-   78px solid header (.site .shell), and should get out of the way fast since
+/* intro — just a short label clearing the 78px solid header (.site .shell);
    the search/filter/grid below it is the actual point of the page */
 .cat-intro{background:var(--arena);
-  padding:clamp(88px,11vh,100px) 0 20px}
+  padding:clamp(84px,10vh,96px) 0 18px}
 .cat-eyebrow{display:block;font-family:var(--mono);font-size:10px;font-weight:500;
   letter-spacing:.2em;text-transform:uppercase;color:var(--terra-txt);margin-bottom:10px}
-.cat-intro h1{font-size:clamp(21px,3.4vw,28px);line-height:1.2;color:var(--borra);
-  letter-spacing:-.01em;max-width:28ch;font-weight:400}
-.cat-intro p{margin-top:8px;color:var(--ink-soft);font-size:15px;max-width:60ch}
+.cat-intro h1{font-size:clamp(20px,3vw,25px);line-height:1.2;color:var(--borra);
+  letter-spacing:-.01em;font-weight:400}
 
-/* search: its own full-width row above the sidebar + grid */
-.cat-search-row{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.97);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
-  padding:14px var(--gutter)}
+/* search bar on top (above the grid only), filters on the left spanning
+   both rows, products below the search bar — one named grid, same markup
+   at every width; only the areas/columns change at the breakpoint */
+.cat-browse-layout{display:grid;grid-template-columns:1fr;
+  grid-template-areas:"toggle" "sidebar" "search" "list";row-gap:16px;
+  padding:22px var(--gutter) 40px}
+.cat-browse-layout[hidden]{display:none}
+
+.cat-search-row{grid-area:search;position:sticky;top:0;z-index:50;
+  background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
   border:1px solid var(--rule);color:var(--negro);font-family:var(--serif);font-size:16px;
   border-radius:0;-webkit-appearance:none;appearance:none}
 .cat-search-row input::-webkit-search-cancel-button{-webkit-appearance:none}
 .cat-search-row input:focus{outline:2px solid var(--terra);outline-offset:-1px}
 
-/* search bar on top, filters on the left, products in the middle — same shell
-   on every width; only the grid-template-columns changes at the breakpoint */
-.cat-browse-layout{display:grid;grid-template-columns:1fr;gap:28px;padding:22px var(--gutter) 0}
-.cat-browse-layout[hidden],.cat-search-row[hidden]{display:none}
-
 /* filters sit behind this toggle on a phone, so intro + search + filters
    don't push the product grid several screens down; always open at desktop */
-.cat-filters-toggle{display:flex;align-items:center;justify-content:space-between;
+.cat-filters-toggle{grid-area:toggle;display:flex;align-items:center;justify-content:space-between;
   width:100%;padding:12px 14px;min-height:46px;background:#fff;border:1px solid var(--rule);
   font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.12em;
   text-transform:uppercase;color:var(--negro);cursor:pointer}
 .cat-filters-toggle .cat-arrow{transition:transform .18s ease}
 .cat-filters-toggle[aria-expanded="true"] .cat-arrow{transform:rotate(180deg)}
 
-.cat-sidebar{display:none;flex-direction:column;gap:26px;margin-top:14px}
+.cat-sidebar{grid-area:sidebar;display:none;flex-direction:column;gap:26px}
 .cat-sidebar.is-open{display:flex}
 .cat-filter-group{display:flex;flex-direction:column;gap:10px}
 .cat-filter-group[hidden]{display:none}
@@ -1119,12 +1119,12 @@ picture{display:contents}
 .cat-seg button[aria-pressed="true"]{background:var(--negro);color:var(--paper);border-color:var(--negro)}
 .cat-seg--col{flex-direction:column}
 .cat-seg--col button{flex:1 1 auto;text-align:left}
-.cat-seg--col button+button{border-left:1px solid var(--rule);border-top:none}
+.cat-seg--col button+button{border-top:none}
 .cat-count{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
   color:var(--muted);margin-bottom:14px}
 
 /* grid + cards */
-.cat-list{min-width:0}
+.cat-list{grid-area:list;min-width:0}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .cat-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule)}
 @media (prefers-reduced-motion:no-preference){
@@ -1221,15 +1221,18 @@ picture{display:contents}
 .cat-detail-in{display:grid;grid-template-columns:1fr;gap:28px}
 .cat-detail-ph{aspect-ratio:1;background:var(--arena);overflow:hidden}
 .cat-detail-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.cat-detail-body h1{font-size:clamp(24px,4vw,34px);font-weight:400;color:var(--borra);line-height:1.15}
-.cat-detail-spec{margin-top:18px;border-top:1px solid rgba(181,112,63,.42)}
-.cat-detail-spec>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;
-  border-top:1px solid var(--rule);font-size:15px}
+.cat-detail-body h1{font-size:clamp(22px,3.2vw,28px);font-weight:400;color:var(--borra);line-height:1.15}
+.cat-detail-body .cat-sci{margin-top:4px}
+.cat-detail-body .cat-quick{margin-top:10px}
+.cat-detail-spec{margin-top:12px;border-top:1px solid rgba(181,112,63,.42)}
+.cat-detail-spec>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
+  border-top:1px solid var(--rule);font-size:13.5px}
 .cat-detail-spec>div:first-child{border-top:none}
-.cat-detail-spec dt{margin:0;font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--terra-txt);padding-top:3px;flex:0 0 auto}
+.cat-detail-spec dt{margin:0;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--terra-txt);padding-top:2px;flex:0 0 auto}
 .cat-detail-spec dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .cat-detail-spec dd.cat-pend{color:var(--muted);font-style:italic}
+.cat-detail-in .cat-acts{margin-top:16px}
 @media (min-width:760px){
   .cat-detail-in{grid-template-columns:minmax(0,440px) 1fr;gap:48px;align-items:start}
 }
@@ -1246,9 +1249,11 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media (min-width:980px){
   body.cat-page{padding-bottom:0}
   .cat-filters-toggle{display:none}
-  .cat-browse-layout{grid-template-columns:220px 1fr;align-items:start}
+  .cat-browse-layout{grid-template-columns:220px 1fr;
+    grid-template-areas:"sidebar search" "sidebar list";column-gap:32px;row-gap:20px;
+    align-items:start}
   .cat-sidebar{display:flex !important;position:sticky;top:94px;
-    max-height:calc(100vh - 110px);overflow-y:auto;margin-top:0;
+    max-height:calc(100vh - 110px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
   .cat-sidebar::-webkit-scrollbar{width:6px}
   .cat-sidebar::-webkit-scrollbar-track{background:transparent}

@@ -2,26 +2,50 @@
 
 Sitio estático multipágina. El inglés vive en la raíz y el español en `/es/`; el
 único build es `build-es.py` (regenera `/es/` y el sitemap desde el inglés; requiere
-`beautifulsoup4`). Se sirve desde Hostinger detrás de Cloudflare.
+`beautifulsoup4`).
+
+**Dónde vive de verdad (no es Hostinger, aunque hay una cuenta vieja ahí sin usar):**
+`hadete.com` apunta, vía Cloudflare, a una VPS compartida de Deglia
+(`189.24.24.99`) corriendo Caddy, con el repo clonado en `/opt/hadete-web`
+(propiedad de `www-data`). Desplegar un cambio es:
+
+```
+git push origin main
+ssh root@189.24.24.99 "git -C /opt/hadete-web pull && chown -R www-data:www-data /opt/hadete-web"
+```
+
+y después purgar Cloudflare (no hay webhook de auto-deploy — `git push` solo no
+alcanza, esto se verificó a los golpes en una sesión donde nada cambiaba en vivo
+pese a los commits). El token de Cloudflare para purgar vive en `.env`
+(`CLOUDFLARE_DNS_TOKEN` + `CLOUDFLARE_ZONE_ID_HADETE_COM`), y por el filtro de IP
+del token hay que correr el `curl` de purga *desde* una VPS permitida (`root@212.85.17.7`,
+la VPS donde vive el ERP compartido — no confundir las dos, son servidores distintos):
+
+```
+ssh root@212.85.17.7 "curl -s -4 -X POST https://api.cloudflare.com/client/v4/zones/<ZONE_ID>/purge_cache \
+  -H 'Authorization: Bearer <DNS_TOKEN>' -H 'Content-Type: application/json' --data '{\"purge_everything\":true}'"
+```
 
 ```
 index.html       home — portafolio de 9 productos (pestañas por línea), formatos,
                  cosecha, origen, alcance, contacto
 marca.html       La marca Hadeté — línea fraccionada (9)
 about.html       Nosotros — granel / marca propia / marca Hadeté
-catalog.html     catálogo — destino de QR, 9 fichas con gate de mail (ver abajo)
+catalog.html     catálogo — destino de QR, gate de mail (ver abajo)
 privacidad.html  política de privacidad
 login.html       formulario de acceso (huérfano; "Ingresar" apunta a pronto.html)
 pronto.html      área privada en construcción
 404.html
 style.css        paleta y tipografía del manual de marca
 i18n.js          idiomas (ver abajo)
-catalog-data.js  los nueve productos del catálogo, bilingüe, solo para catalog.html
+catalog-data.js  productos del catálogo, bilingüe, solo para catalog.html — algunos
+                 con `archived: true` (ver sección Catálogo)
 site.js          header, menú, idioma, calendario, mapas, pestañas, animaciones, catálogo
 analytics.js     GA4, Google Ads, Meta Pixel, LinkedIn — GA4 cargado, el resto vacío
 assets/          fotos responsive (r/), originales (_source/, gitignored), logos SVG
-docs/            fichas técnicas en PDF (nueve productos, veinte más del aceite por
-                 marca/tamaño/varietal) — públicas por diseño, disallowed en robots.txt
+docs/            fichas técnicas en PDF que sí existen — bastante más productos del
+                 catálogo todavía no tienen la suya (ver Catálogo) — públicas por
+                 diseño, disallowed en robots.txt
 es/              versiones en español (generadas por build-es.py)
 robots.txt · sitemap.xml
 favicon* · og-image.jpg · site.webmanifest   → van en la raíz del dominio
@@ -29,53 +53,61 @@ favicon* · og-image.jpg · site.webmanifest   → van en la raíz del dominio
 
 ## Catálogo (`catalog.html`)
 
-Pensado como destino de un QR impreso: móvil primero, nueve productos con foto, el
-parámetro que decide la compra, y una ficha técnica en PDF detrás de un gate blando
-(solo pide el mail, no hay nada que proteger en un sitio estático — lo que se controla
-es el momento en que se revela). El desbloqueo queda en `localStorage` del navegador.
+Grilla tipo e-commerce: buscador arriba, filtros a la izquierda, productos en el
+medio. Click en una foto o un nombre abre el detalle de ese producto solo
+(`?p=<id>`, con botón volver que preserva los filtros); cerrar vuelve a la grilla
+sin perder nada. La ficha técnica en PDF está detrás de un gate blando (solo pide
+el mail, no hay nada que proteger en un sitio estático — lo que se controla es el
+momento en que se revela); el desbloqueo queda en `localStorage` del navegador.
 
-Dos cosas pendientes de tu lado, no de desarrollo:
+**Foco actual: solo aceites y garbanzos.** El resto de lo que el catálogo supo
+tener (aceitunas, pasas, nueces pecán, poroto mung, alubia, lentejas, arvejas,
+pimentón, comino) tiene `archived: true` en `catalog-data.js` — el dato sigue ahí
+completo, pero `site.js` los saca de la lista antes de armar la grilla (`FLAT =
+CAT.PRODUCTS.filter(p => !p.archived)...`). Reactivar uno es borrar esa única
+línea; no hace falta reconstruir nada.
 
-- **MOQ, Incoterm y plazo de entrega** muestran "A coordinar" / "To arrange" para
-  los nueve productos (constantes `MOQ`/`INCOTERM`/`LEAD_TIME` al tope de
-  `catalog-data.js`), y las specs técnicas por producto que todavía no tenés
-  (calibre, humedad, salmuera, peso escurrido, vida útil, unidades por caja, pureza,
-  aceite volátil, sémola, caja) muestran "A confirmar" / "To confirm". Cuando tengas
-  los valores reales, reemplazalos ahí; ya no llevan corchetes `[ ]`, así que no se
-  ven como placeholders sin terminar.
-- **Pasas de uva — revisar antes de imprimir el QR**: el dato clave de la ficha dice
-  "Dried on the vine" (así lo pediste vos), pero el dato confirmado de secado dice
-  "secado en planta" (también así lo pediste). Son dos métodos de secado distintos;
-  quedó anotado en el código (`catalog-data.js`, producto `raisins`) pero hay que
-  resolverlo contra el dato real antes de que un comprador lo note.
+**Todo producto activo usa el mismo patrón genérico `variants`** (marca → tamaño →
+variedad) en vez de filas planas `bulk`/`retail` — ya no es algo exclusivo del
+aceite de oliva, aunque empezó ahí. Hoy lo usan:
 
-Comino y fideos secos muestran "Spec in preparation" en vez de un botón de descarga:
-sus PDF en `docs/` existen pero llegaron con la mayoría de los campos sin completar
-(verificado abriendo los dos PDF — el de comino dice literalmente "this sheet is the
-most incomplete of the nine. It should not be sent to a buyer until they are filled
-in").
+- **Aceite de oliva** — 5 varietales (Picual, Arbequina, Arbosana, Koroneiki,
+  Blend) × 3 marcas (Granel, Hadeté, Marca privada) × 2 tamaños (500/250 ml) donde
+  aplica. Es el único con fotos y fichas reales (ver abajo).
+- **Aceite de girasol / maní / soja** — mismo esquema de marca × tamaño, un solo
+  "varietal" (el aceite en sí). Sin fotos ni fichas todavía — todo placeholder.
+- **Garbanzos** — mismo esquema, con un solo tamaño por marca (no hay 500/250 ml
+  fraccionado). Sin fotos ni fichas todavía.
 
-**Aceite de oliva es distinto a los otros ocho:** no es una tarjeta plana, es una
-navegación en capas — marca (Hadeté / marca privada) → tamaño (500 / 250 ml) →
-varietal (Picual, Arbequina, Arbosana, Koroneiki, Blend) — definida en
-`CATALOG.PRODUCTS[].variants` dentro de `catalog-data.js` y dibujada por
-`variantCard()` en `site.js` (el patrón es genérico: cualquier producto futuro puede
-sumar `variants` en vez de las filas planas `bulk`/`retail`). El paso global
-Granel/Marca privada sigue existiendo para los otros ocho productos exactamente
-igual que antes; el aceite no participa de ese toggle, tiene el suyo propio, y deja
-un link chico ("¿Buscás a granel?") para quien busca flexitank/IBC.
+"Granel" es una marca más (`brand.id: 'bulk'`) con un solo nodo de tamaño cuyo
+`rowKey: 'bulk'` hace que la fila de specs diga "Bulk" en vez de "Net weight" —
+así la misma plantilla sirve para litros de flexitank o para "a confirmar". El
+dato de "Flexitank (22.000 l) o IBC (1.000 l)" del aceite de oliva es real (viene
+del `about.html`/ficha original); el resto de los "Granel" son placeholder.
 
-Las 20 fichas técnicas del aceite (`docs/olive-oil-{hadete,privada}-<varietal>-<tamaño>.pdf`)
-están generadas, no escritas a mano: mismo diseño que la ficha original, con el
-varietal y el origen que sí están confirmados (los mismos que dice cada etiqueta),
-y el resto de los campos (acidez, peróxidos, K232/K270, términos comerciales)
-copiados sin cambios porque no son dato que varíe por varietal y no hay valores
-nuevos para esos campos. El `docs/olive-oil.pdf` original queda huérfano pero
-intacto por si hay links viejos circulando. Para regenerarlas después de cambiar un
-dato real, el script y la plantilla HTML no quedaron en el repo (se armaron en una
-carpeta de trabajo aparte); rehacer el mismo patrón con Playwright si hace falta.
-Falta fotografía real del formato de 250 ml de marca Hadeté: hoy reutiliza la foto
-de 500 ml de cada varietal.
+**"Cómo comprar" es multi-selección**, no elección única: Granel, Marca Hadeté y
+Marca privada se prenden y apagan cada uno por separado (checkboxes, no radio), y
+la grilla muestra la unión de lo que esté marcado. Con los tres destildados, la
+grilla queda vacía (mensaje "Nothing in this line yet", no un estado roto).
+
+**Foto/ficha, qué existe y qué es placeholder:** el único combo con fotografía y
+PDF real es aceite de oliva **marca Hadeté y marca privada**, 500 y 250 ml, los 5
+varietales (`docs/olive-oil-{hadete,retail}-<varietal>-<500|250>.pdf`, 20
+archivos). Todo lo demás —el "Granel" del propio aceite de oliva, los tres aceites
+nuevos en cualquier marca, y garbanzos en cualquier marca— muestra el placeholder
+"Foto próximamente" (`.cat-ph--none`, en `photoMarkup()` de `site.js`) y el botón
+deshabilitado "Spec in preparation" (`spec: !!variety.pdf`, así que basta con
+cargar la ruta del PDF una vez que exista para que el botón se active solo).
+
+Las 20 fichas reales están generadas, no escritas a mano: mismo diseño que la
+ficha original (`docs/olive-oil.pdf`, que queda huérfana pero intacta por si hay
+links viejos circulando), con el varietal y el origen que sí están confirmados
+(los mismos que dice cada etiqueta), y el resto de los campos (acidez, peróxidos,
+K232/K270, términos comerciales) copiados sin cambios porque no son dato que varíe
+por varietal. El script y la plantilla HTML (Playwright) no quedaron en el repo;
+rehacer el mismo patrón para los productos que hoy son placeholder cuando haya
+fotos y datos reales. Falta fotografía real del formato de 250 ml de marca Hadeté
+en el aceite de oliva: hoy reutiliza la foto de 500 ml de cada varietal.
 
 **Versionado de assets:** los `<link>/<script>` de `style.css`, `site.js`, `i18n.js`
 y `analytics.js` llevan `?v=AAAAMMDD`. Los estáticos se cachean 7 días, así que al

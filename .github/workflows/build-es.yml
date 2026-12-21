@@ -1,11 +1,15 @@
 # ============================================================
 #  Regenera /es/ y sitemap.xml cuando cambia el inglés.
 #
-#  Por qué: Hostinger despliega lo que hay en el repo, sin correr
-#  ningún build. Si editás una página en inglés y no corrés
-#  build-es.py, el español queda viejo y nadie se entera.
-#  Esta acción lo corre por vos y commitea el resultado; ese
-#  commit dispara el despliegue de Hostinger.
+#  Por qué: el servidor despliega lo que hay en el repo (git pull
+#  manual en la VPS, ver LEEME.md — no hay build propio ahí). Si
+#  editás una página en inglés y no corrés build-es.py, el español
+#  queda viejo y nadie se entera. Esta acción lo corre por vos y
+#  commitea el resultado.
+#
+#  OJO: este commit NO dispara ningún despliegue solo. Desplegar
+#  sigue siendo manual (git pull en la VPS + purgar Cloudflare,
+#  ver LEEME.md) — no hay webhook de auto-deploy configurado.
 # ============================================================
 name: Build ES
 

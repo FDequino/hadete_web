@@ -208,6 +208,7 @@ window.CATALOG = {
           ['shelflife', 'To confirm', 'A confirmar'],
           ['hscode', 'To confirm', 'A confirmar']
         ],
+        /* bulk only — no Hadeté/private-label format for this one yet */
         brands: [
           {
             id: 'bulk',
@@ -221,56 +222,6 @@ window.CATALOG = {
                 varieties: [
                   { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' },
                     img: null, alt: { en: 'Sunflower oil in bulk (photo coming soon)', es: 'Aceite de girasol a granel (foto próximamente)' }, pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'hadete',
-            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
-            sizes: [
-              {
-                id: '500',
-                label: { en: '500 ml', es: '500 ml' },
-                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
-                varieties: [
-                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' },
-                    img: null, alt: { en: 'Bottle of Hadeté sunflower oil (photo coming soon)', es: 'Botella de aceite de girasol Hadeté (foto próximamente)' },
-                    pdf: null }
-                ]
-              },
-              {
-                id: '250',
-                label: { en: '250 ml', es: '250 ml' },
-                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
-                varieties: [
-                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' },
-                    img: null, alt: { en: 'Bottle of Hadeté sunflower oil (photo coming soon)', es: 'Botella de aceite de girasol Hadeté (foto próximamente)' },
-                    pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'retail',
-            label: { en: 'Private label', es: 'Marca privada' },
-            sizes: [
-              {
-                id: '500',
-                label: { en: '500 ml', es: '500 ml' },
-                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
-                img: null, alt: { en: 'Unlabelled 500 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 500 ml sin etiquetar, lista para tu marca (foto próximamente)' },
-                varieties: [
-                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
-                ]
-              },
-              {
-                id: '250',
-                label: { en: '250 ml', es: '250 ml' },
-                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
-                img: null, alt: { en: 'Unlabelled 250 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 250 ml sin etiquetar, lista para tu marca (foto próximamente)' },
-                varieties: [
-                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
                 ]
               }
             ]
@@ -374,6 +325,7 @@ window.CATALOG = {
           ['shelflife', 'To confirm', 'A confirmar'],
           ['hscode', 'To confirm', 'A confirmar']
         ],
+        /* bulk only — no Hadeté/private-label format for this one yet */
         brands: [
           {
             id: 'bulk',
@@ -387,56 +339,6 @@ window.CATALOG = {
                 varieties: [
                   { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' },
                     img: null, alt: { en: 'Soybean oil in bulk (photo coming soon)', es: 'Aceite de soja a granel (foto próximamente)' }, pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'hadete',
-            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
-            sizes: [
-              {
-                id: '500',
-                label: { en: '500 ml', es: '500 ml' },
-                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
-                varieties: [
-                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' },
-                    img: null, alt: { en: 'Bottle of Hadeté soybean oil (photo coming soon)', es: 'Botella de aceite de soja Hadeté (foto próximamente)' },
-                    pdf: null }
-                ]
-              },
-              {
-                id: '250',
-                label: { en: '250 ml', es: '250 ml' },
-                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
-                varieties: [
-                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' },
-                    img: null, alt: { en: 'Bottle of Hadeté soybean oil (photo coming soon)', es: 'Botella de aceite de soja Hadeté (foto próximamente)' },
-                    pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'retail',
-            label: { en: 'Private label', es: 'Marca privada' },
-            sizes: [
-              {
-                id: '500',
-                label: { en: '500 ml', es: '500 ml' },
-                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
-                img: null, alt: { en: 'Unlabelled 500 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 500 ml sin etiquetar, lista para tu marca (foto próximamente)' },
-                varieties: [
-                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
-                ]
-              },
-              {
-                id: '250',
-                label: { en: '250 ml', es: '250 ml' },
-                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
-                img: null, alt: { en: 'Unlabelled 250 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 250 ml sin etiquetar, lista para tu marca (foto próximamente)' },
-                varieties: [
-                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
                 ]
               }
             ]
@@ -614,9 +516,8 @@ window.CATALOG = {
       id: 'chickpea',
       line: 'pulses',
       name: { en: 'Chickpeas', es: 'Garbanzos' },
-      /* same brand → size → variety pattern as the oils, with a single size
-         per brand instead of 500/250 ml — chickpeas don't have a second
-         retail format today, but the shape stays ready for one */
+      /* same brand → size → variety pattern as the oils — bulk only for
+         now, like every other active pulse */
       variants: {
         genus: 'Cicer arietinum',
         specCommon: [
@@ -642,37 +543,6 @@ window.CATALOG = {
                   { id: 'chickpea', name: { en: 'Chickpeas', es: 'Garbanzos' }, origin: { en: 'Argentina', es: 'Argentina' },
                     img: null, alt: { en: 'Chickpeas in bulk (photo coming soon)', es: 'Garbanzos a granel (foto próximamente)' },
                     pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'hadete',
-            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
-            sizes: [
-              {
-                id: '500g',
-                label: { en: '500 g', es: '500 g' },
-                netweight: { en: '500 g pouch', es: 'Bolsa de 500 g' },
-                varieties: [
-                  { id: 'chickpea', name: { en: 'Chickpeas', es: 'Garbanzos' }, origin: { en: 'Argentina', es: 'Argentina' },
-                    img: null, alt: { en: 'Pouch of Hadeté chickpeas (photo coming soon)', es: 'Bolsa de garbanzos Hadeté (foto próximamente)' },
-                    pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'retail',
-            label: { en: 'Private label', es: 'Marca privada' },
-            sizes: [
-              {
-                id: '500g',
-                label: { en: '500 g', es: '500 g' },
-                netweight: { en: '500 g pouch', es: 'Bolsa de 500 g' },
-                img: null, alt: { en: 'Unlabelled chickpea pouch, ready for your own label (photo coming soon)', es: 'Bolsa de garbanzos sin etiquetar, lista para tu marca (foto próximamente)' },
-                varieties: [
-                  { id: 'chickpea', name: { en: 'Chickpeas', es: 'Garbanzos' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
                 ]
               }
             ]

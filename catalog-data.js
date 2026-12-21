@@ -83,6 +83,25 @@ window.CATALOG = {
         ],
         brands: [
           {
+            id: 'bulk',
+            label: { en: 'Bulk', es: 'Granel' },
+            sizes: [
+              {
+                id: 'bulk',
+                label: { en: 'Bulk', es: 'Granel' },
+                rowKey: 'bulk',
+                netweight: { en: 'Flexitank (22,000 l) or IBC (1,000 l)', es: 'Flexitank (22.000 l) o IBC (1.000 l)' },
+                varieties: [
+                  { id: 'picual', name: { en: 'Picual', es: 'Picual' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' }, img: null, alt: { en: 'Picual olive oil in bulk (photo coming soon)', es: 'Aceite de oliva Picual a granel (foto próximamente)' }, pdf: null },
+                  { id: 'arbequina', name: { en: 'Arbequina', es: 'Arbequina' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' }, img: null, alt: { en: 'Arbequina olive oil in bulk (photo coming soon)', es: 'Aceite de oliva Arbequina a granel (foto próximamente)' }, pdf: null },
+                  { id: 'arbosana', name: { en: 'Arbosana', es: 'Arbosana' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, img: null, alt: { en: 'Arbosana olive oil in bulk (photo coming soon)', es: 'Aceite de oliva Arbosana a granel (foto próximamente)' }, pdf: null },
+                  { id: 'koroneiki', name: { en: 'Koroneiki', es: 'Koroneiki' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, img: null, alt: { en: 'Koroneiki olive oil in bulk (photo coming soon)', es: 'Aceite de oliva Koroneiki a granel (foto próximamente)' }, pdf: null },
+                  { id: 'blend', name: { en: 'Blend', es: 'Blend' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, img: null, alt: { en: 'Blend olive oil in bulk (photo coming soon)', es: 'Aceite de oliva Blend a granel (foto próximamente)' }, pdf: null }
+                ]
+              }
+            ]
+          },
+          {
             id: 'hadete',
             label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
             sizes: [
@@ -191,6 +210,22 @@ window.CATALOG = {
         ],
         brands: [
           {
+            id: 'bulk',
+            label: { en: 'Bulk', es: 'Granel' },
+            sizes: [
+              {
+                id: 'bulk',
+                label: { en: 'Bulk', es: 'Granel' },
+                rowKey: 'bulk',
+                netweight: { en: 'To confirm', es: 'A confirmar' },
+                varieties: [
+                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Sunflower oil in bulk (photo coming soon)', es: 'Aceite de girasol a granel (foto próximamente)' }, pdf: null }
+                ]
+              }
+            ]
+          },
+          {
             id: 'hadete',
             label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
             sizes: [
@@ -257,6 +292,22 @@ window.CATALOG = {
           ['hscode', 'To confirm', 'A confirmar']
         ],
         brands: [
+          {
+            id: 'bulk',
+            label: { en: 'Bulk', es: 'Granel' },
+            sizes: [
+              {
+                id: 'bulk',
+                label: { en: 'Bulk', es: 'Granel' },
+                rowKey: 'bulk',
+                netweight: { en: 'To confirm', es: 'A confirmar' },
+                varieties: [
+                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Peanut oil in bulk (photo coming soon)', es: 'Aceite de maní a granel (foto próximamente)' }, pdf: null }
+                ]
+              }
+            ]
+          },
           {
             id: 'hadete',
             label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
@@ -325,6 +376,22 @@ window.CATALOG = {
         ],
         brands: [
           {
+            id: 'bulk',
+            label: { en: 'Bulk', es: 'Granel' },
+            sizes: [
+              {
+                id: 'bulk',
+                label: { en: 'Bulk', es: 'Granel' },
+                rowKey: 'bulk',
+                netweight: { en: 'To confirm', es: 'A confirmar' },
+                varieties: [
+                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Soybean oil in bulk (photo coming soon)', es: 'Aceite de soja a granel (foto próximamente)' }, pdf: null }
+                ]
+              }
+            ]
+          },
+          {
             id: 'hadete',
             label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
             sizes: [
@@ -380,6 +447,7 @@ window.CATALOG = {
     {
       id: 'greenolives',
       line: 'oils',
+      archived: true,
       pdf: '/docs/green-olives.pdf',
       spec: true,
       img: 'prod-aceitunas',
@@ -407,6 +475,7 @@ window.CATALOG = {
     {
       id: 'raisins',
       line: 'nuts',
+      archived: true,
       pdf: '/docs/raisins.pdf',
       spec: true,
       img: 'prod-pasas',
@@ -433,6 +502,7 @@ window.CATALOG = {
     {
       id: 'pecan',
       line: 'nuts',
+      archived: true,
       pdf: '/docs/pecan-nuts.pdf',
       spec: true,
       img: 'prod-pecan',
@@ -460,6 +530,7 @@ window.CATALOG = {
     {
       id: 'mung',
       line: 'pulses',
+      archived: true,
       pdf: '/docs/mung-beans.pdf',
       spec: true,
       img: 'prod-mung',
@@ -487,6 +558,7 @@ window.CATALOG = {
     {
       id: 'alubia',
       line: 'pulses',
+      archived: true,
       pdf: '/docs/alubia-beans.pdf',
       spec: true,
       img: 'prod-alubia',
@@ -514,6 +586,7 @@ window.CATALOG = {
     {
       id: 'lentil',
       line: 'pulses',
+      archived: true,
       spec: false,
       img: null,
       alt: { en: 'Pouch of Hadeté lentils (photo coming soon)', es: 'Bolsa de lentejas Hadeté (foto próximamente)' },
@@ -540,32 +613,77 @@ window.CATALOG = {
     {
       id: 'chickpea',
       line: 'pulses',
-      spec: false,
-      img: null,
-      alt: { en: 'Pouch of Hadeté chickpeas (photo coming soon)', es: 'Bolsa de garbanzos Hadeté (foto próximamente)' },
       name: { en: 'Chickpeas', es: 'Garbanzos' },
-      sci: 'Cicer arietinum',
-      key: { en: 'Food grade', es: 'Grado alimentario' },
-      bulk: [
-        ['origin', 'Argentina', 'Argentina'],
-        ['grade', 'Food grade', 'Grado alimentario'],
-        ['calibre', 'To confirm', 'A confirmar'],
-        ['moisture', 'To confirm', 'A confirmar'],
-        ['bulk', 'To confirm', 'A confirmar'],
-        ['hscode', '0713.20', '0713.20']
-      ],
-      retail: [
-        ['origin', 'Argentina', 'Argentina'],
-        ['grade', 'Food grade', 'Grado alimentario'],
-        ['netweight', '500 g', '500 g'],
-        ['unitspercase', 'To confirm', 'A confirmar'],
-        ['shelflife', 'To confirm', 'A confirmar'],
-        ['storage', 'Cool and dry', 'Fresco y seco']
-      ]
+      /* same brand → size → variety pattern as the oils, with a single size
+         per brand instead of 500/250 ml — chickpeas don't have a second
+         retail format today, but the shape stays ready for one */
+      variants: {
+        genus: 'Cicer arietinum',
+        specCommon: [
+          ['grade', 'Food grade', 'Grado alimentario'],
+          ['calibre', 'To confirm', 'A confirmar'],
+          ['moisture', 'To confirm', 'A confirmar'],
+          ['unitspercase', 'To confirm', 'A confirmar'],
+          ['shelflife', 'To confirm', 'A confirmar'],
+          ['storage', 'Cool and dry', 'Fresco y seco'],
+          ['hscode', '0713.20', '0713.20']
+        ],
+        brands: [
+          {
+            id: 'bulk',
+            label: { en: 'Bulk', es: 'Granel' },
+            sizes: [
+              {
+                id: 'bulk',
+                label: { en: 'Bulk', es: 'Granel' },
+                rowKey: 'bulk',
+                netweight: { en: 'To confirm', es: 'A confirmar' },
+                varieties: [
+                  { id: 'chickpea', name: { en: 'Chickpeas', es: 'Garbanzos' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Chickpeas in bulk (photo coming soon)', es: 'Garbanzos a granel (foto próximamente)' },
+                    pdf: null }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'hadete',
+            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
+            sizes: [
+              {
+                id: '500g',
+                label: { en: '500 g', es: '500 g' },
+                netweight: { en: '500 g pouch', es: 'Bolsa de 500 g' },
+                varieties: [
+                  { id: 'chickpea', name: { en: 'Chickpeas', es: 'Garbanzos' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Pouch of Hadeté chickpeas (photo coming soon)', es: 'Bolsa de garbanzos Hadeté (foto próximamente)' },
+                    pdf: null }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'retail',
+            label: { en: 'Private label', es: 'Marca privada' },
+            sizes: [
+              {
+                id: '500g',
+                label: { en: '500 g', es: '500 g' },
+                netweight: { en: '500 g pouch', es: 'Bolsa de 500 g' },
+                img: null, alt: { en: 'Unlabelled chickpea pouch, ready for your own label (photo coming soon)', es: 'Bolsa de garbanzos sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'chickpea', name: { en: 'Chickpeas', es: 'Garbanzos' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       id: 'pea',
       line: 'pulses',
+      archived: true,
       spec: false,
       img: null,
       alt: { en: 'Pouch of Hadeté peas (photo coming soon)', es: 'Bolsa de arvejas Hadeté (foto próximamente)' },
@@ -592,6 +710,7 @@ window.CATALOG = {
     {
       id: 'paprika',
       line: 'spices',
+      archived: true,
       pdf: '/docs/smoked-paprika.pdf',
       spec: true,
       img: 'prod-pimenton',
@@ -619,6 +738,7 @@ window.CATALOG = {
     {
       id: 'cumin',
       line: 'spices',
+      archived: true,
       pdf: '/docs/cumin-seeds.pdf',
       spec: false,
       img: 'prod-comino',
@@ -646,6 +766,7 @@ window.CATALOG = {
     {
       id: 'pasta',
       line: 'industrial',
+      archived: true,
       pdf: '/docs/dried-pasta.pdf',
       spec: false,
       img: 'prod-fideos',

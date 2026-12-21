@@ -597,10 +597,12 @@
 
     /* "how do you want it" is one control for the whole catalogue: bulk
        (the other eight products, in bulk terms — the oil line has no bulk
-       SKU of its own, see the sidebar note) or one of the two oil brands
-       (which also switches the other eight to their retail/packed terms,
-       since there's no separate branding for those today) */
-    var state = { line: 'all', mode: 'hadete', q: '', facet: { size: 'all' } };
+       "how do you want it" is multi-select: any combination of bulk/Hadeté
+       brand/private label can be checked at once, and the grid shows the
+       union of whatever's checked — every active product carries its own
+       card per mode (see expandVariants), so this is a plain membership
+       test, not an exclusive choice */
+    var state = { line: 'all', modes: { bulk: true, hadete: true, retail: true }, q: '', facet: { size: 'all' } };
     var pendingProduct = null;
     var UNLOCK_KEY = 'hadete-catalog-unlock';
     var unlocked = false;
@@ -664,7 +666,11 @@
     }
 
     function card(p) {
-      var rows = state.mode === 'bulk' ? p.bulk : p.retail;
+      /* every active product is variant-based now, where p.bulk === p.retail
+         already (one fixed set of rows per mode/size/variety combination);
+         kept as two fields only so an archived flat product still renders
+         correctly if it's ever brought back */
+      var rows = p.retail || p.bulk;
       var valueIndex = LANG === 'es' ? 2 : 1;
       var btn;
       if (!p.spec) {
@@ -703,11 +709,16 @@
       var out = [];
       var common = p.variants.specCommon;
       p.variants.brands.forEach(function (brand) {
+        /* bulk has one generic "size" (there's no 500/250 ml equivalent for
+           a flexitank), so naming it after the brand again would just repeat
+           "Bulk, Bulk" — only hadete/retail sizes are worth naming */
+        var showSize = brand.id !== 'bulk';
         brand.sizes.forEach(function (size) {
           size.varieties.forEach(function (variety) {
+            var rowKey = size.rowKey || 'netweight';
             var rows = [
               ['origin', variety.origin.en, variety.origin.es],
-              ['netweight', size.netweight.en, size.netweight.es]
+              [rowKey, size.netweight.en, size.netweight.es]
             ].concat(common);
             out.push({
               id: p.id + '-' + brand.id + '-' + variety.id + '-' + size.id,
@@ -717,15 +728,15 @@
               img: variety.img || size.img,
               alt: variety.alt || size.alt,
               name: {
-                en: variety.name.en + ' — ' + brand.label.en + ', ' + size.label.en,
-                es: variety.name.es + ' — ' + brand.label.es + ', ' + size.label.es
+                en: variety.name.en + ' — ' + brand.label.en + (showSize ? ', ' + size.label.en : ''),
+                es: variety.name.es + ' — ' + brand.label.es + (showSize ? ', ' + size.label.es : '')
               },
               sci: p.variants.genus + ' · ' + variety.name.en,
               key: variety.name,
               bulk: rows,
               retail: rows,
-              oilBrand: brand.id,
-              oilSize: size.id
+              mode: brand.id,
+              oilSize: p.line === 'oils' ? size.id : undefined
             });
           });
         });
@@ -733,7 +744,7 @@
       return out;
     }
 
-    var FLAT = CAT.PRODUCTS.reduce(function (acc, p) {
+    var FLAT = CAT.PRODUCTS.filter(function (p) { return !p.archived; }).reduce(function (acc, p) {
       return acc.concat(p.variants ? expandVariants(p) : [p]);
     }, []);
 
@@ -761,11 +772,7 @@
 
     function matchesFilters(p) {
       if (state.q && p.name[LANG].toLowerCase().indexOf(state.q) === -1) return false;
-      if (p.oilBrand) {
-        /* "Bulk" has no oil SKU in this catalogue (see the sidebar note) */
-        if (state.mode === 'bulk') return false;
-        if (p.oilBrand !== state.mode) return false;
-      }
+      if (p.mode && !state.modes[p.mode]) return false;
       if (p.oilSize && state.facet.size !== 'all' && p.oilSize !== state.facet.size) return false;
       return true;
     }
@@ -809,7 +816,7 @@
     }
 
     function renderDetail(p) {
-      var rows = state.mode === 'bulk' ? p.bulk : p.retail;
+      var rows = p.retail || p.bulk;
       var valueIndex = LANG === 'es' ? 2 : 1;
       var quoteSubject = encodeURIComponent('Quote request — ' + p.name.en);
       var btn;
@@ -950,17 +957,12 @@
       });
     });
 
-    function selectMode(mode) {
-      state.mode = mode;
-      Array.prototype.forEach.call(document.querySelectorAll('.cat-seg button[data-mode]'), function (o) {
-        o.setAttribute('aria-pressed', String(o.getAttribute('data-mode') === mode));
-      });
-      draw();
-    }
-
-    Array.prototype.forEach.call(document.querySelectorAll('.cat-seg button[data-mode]'), function (b) {
+    Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-mode]'), function (b) {
       b.addEventListener('click', function () {
-        selectMode(b.getAttribute('data-mode'));
+        var m = b.getAttribute('data-mode');
+        state.modes[m] = !state.modes[m];
+        b.setAttribute('aria-pressed', String(state.modes[m]));
+        draw();
         scrollToResults();
       });
     });
@@ -1008,7 +1010,13 @@
       var params = null;
       try { params = new URLSearchParams(location.search); } catch (e) {}
       var urlMode = params && params.get('mode');
-      if (urlMode === 'bulk' || urlMode === 'retail') selectMode(urlMode);
+      if (urlMode && state.modes.hasOwnProperty(urlMode)) {
+        Object.keys(state.modes).forEach(function (m) { state.modes[m] = m === urlMode; });
+        Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-mode]'), function (o) {
+          o.setAttribute('aria-pressed', String(o.getAttribute('data-mode') === urlMode));
+        });
+        draw();
+      }
       var urlProduct = params && params.get('p');
       if (urlProduct && FLAT_BY_ID[urlProduct]) openDetail(urlProduct);
     })();

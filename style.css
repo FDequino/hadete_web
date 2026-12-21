@@ -1077,7 +1077,7 @@ picture{display:contents}
   padding:22px var(--gutter) 40px}
 .cat-browse-layout[hidden]{display:none}
 
-.cat-search-row{grid-area:search;position:sticky;top:0;z-index:50;
+.cat-search-row{grid-area:search;position:sticky;top:78px;z-index:50;
   background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
@@ -1107,19 +1107,6 @@ picture{display:contents}
   border:1px solid var(--rule);color:var(--negro);cursor:pointer;
   transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 .cat-fbtn[aria-pressed="true"]{background:var(--negro);color:var(--paper);border-color:var(--negro)}
-.cat-sidebar-note{margin:0;font-family:var(--mono);font-size:10px;line-height:1.5}
-.cat-sidebar-note a{color:var(--terra-txt);text-decoration:underline;text-underline-offset:2px}
-
-.cat-seg{display:flex}
-.cat-seg button{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.11em;
-  text-transform:uppercase;padding:9px 14px;min-height:38px;background:none;
-  border:1px solid var(--rule);color:var(--negro);cursor:pointer;
-  transition:background-color .15s ease,color .15s ease}
-.cat-seg button+button{border-left:none}
-.cat-seg button[aria-pressed="true"]{background:var(--negro);color:var(--paper);border-color:var(--negro)}
-.cat-seg--col{flex-direction:column}
-.cat-seg--col button{flex:1 1 auto;text-align:left}
-.cat-seg--col button+button{border-top:none}
 .cat-count{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
   color:var(--muted);margin-bottom:14px}
 
@@ -1258,8 +1245,8 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   .cat-browse-layout{grid-template-columns:220px 1fr;
     grid-template-areas:"sidebar search" "sidebar list";column-gap:32px;row-gap:20px;
     align-items:start}
-  .cat-sidebar{display:flex !important;position:sticky;top:94px;
-    max-height:calc(100vh - 110px);overflow-y:auto;
+  .cat-sidebar{display:flex !important;position:sticky;top:78px;
+    max-height:calc(100vh - 94px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
   .cat-sidebar::-webkit-scrollbar{width:6px}
   .cat-sidebar::-webkit-scrollbar-track{background:transparent}

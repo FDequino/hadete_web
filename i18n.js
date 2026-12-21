@@ -415,7 +415,6 @@ window.I18N = {
       "cat.doc.title": "Catálogo · 2026",
       "cat.search.label": "Buscar productos",
       "cat.sidebar.buyas": "Cómo comprar",
-      "cat.sidebar.oilbulk": "¿Buscás aceite a granel o en flexitank? Escribinos.",
       "cat.sidebar.category": "Categoría",
       "cat.sidebar.size": "Tamaño del aceite",
       "cat.sidebar.toggle": "Filtros",

@@ -1073,11 +1073,18 @@ picture{display:contents}
    both rows, products below the search bar — one named grid, same markup
    at every width; only the areas/columns change at the breakpoint */
 .cat-browse-layout{display:grid;grid-template-columns:1fr;
-  grid-template-areas:"toggle" "sidebar" "search" "list";row-gap:16px;
+  grid-template-areas:"toggle" "sidebar" "content";row-gap:16px;
   padding:22px var(--gutter) 40px}
 .cat-browse-layout[hidden]{display:none}
 
-.cat-search-row{grid-area:search;position:sticky;top:78px;z-index:50;
+/* search + list share ONE grid cell (.cat-content), in normal flow inside it —
+   a sticky element's reach is bounded by its own containing block, so giving
+   the search bar its own short grid row left it nothing to stay pinned over:
+   past that row it just scrolled off with everything else. Stacked here, the
+   containing block is genuinely as tall as the whole product list. */
+.cat-content{grid-area:content;min-width:0}
+
+.cat-search-row{position:sticky;top:78px;z-index:50;
   background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
@@ -1111,7 +1118,7 @@ picture{display:contents}
   color:var(--muted);margin-bottom:14px}
 
 /* grid + cards */
-.cat-list{grid-area:list;min-width:0}
+.cat-list{min-width:0;margin-top:16px}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .cat-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule)}
 @media (prefers-reduced-motion:no-preference){
@@ -1243,8 +1250,9 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   body.cat-page{padding-bottom:0}
   .cat-filters-toggle{display:none}
   .cat-browse-layout{grid-template-columns:220px 1fr;
-    grid-template-areas:"sidebar search" "sidebar list";column-gap:32px;row-gap:20px;
+    grid-template-areas:"sidebar content";column-gap:32px;
     align-items:start}
+  .cat-list{margin-top:20px}
   .cat-sidebar{display:flex !important;position:sticky;top:78px;
     max-height:calc(100vh - 94px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}

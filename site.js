@@ -602,7 +602,7 @@
        union of whatever's checked — every active product carries its own
        card per mode (see expandVariants), so this is a plain membership
        test, not an exclusive choice */
-    var state = { line: 'all', modes: { bulk: true, hadete: true, retail: true }, q: '', facet: { size: 'all' } };
+    var state = { line: 'all', modes: { bulk: false, hadete: true, retail: false }, q: '', facet: { size: 'all' } };
     var pendingProduct = null;
     var UNLOCK_KEY = 'hadete-catalog-unlock';
     var unlocked = false;

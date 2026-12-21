@@ -606,7 +606,7 @@
        union of whatever's checked — every active product carries its own
        card per mode (see expandVariants), so this is a plain membership
        test, not an exclusive choice */
-    var state = { line: 'all', modes: { bulk: false, hadete: true, retail: false }, q: '', facet: { size: 'all' } };
+    var state = { line: 'all', mode: 'hadete', q: '', facet: { size: 'all' } };
     var pendingProduct = null;
     var UNLOCK_KEY = 'hadete-catalog-unlock';
     var unlocked = false;
@@ -627,9 +627,7 @@
     var LINES = {
       oils: ['line.oils', 'Olives & oils'],
       nuts: ['line.nuts', 'Nuts & dried'],
-      pulses: ['line.pulses', 'Pulses'],
-      spices: ['line.spices', 'Spices'],
-      industrial: ['line.industrial', 'Industrialised']
+      pulses: ['line.pulses', 'Pulses']
     };
     function lineLabel(line) {
       var m = LINES[line];
@@ -776,7 +774,7 @@
 
     function matchesFilters(p) {
       if (state.q && p.name[LANG].toLowerCase().indexOf(state.q) === -1) return false;
-      if (p.mode && !state.modes[p.mode]) return false;
+      if (p.mode && p.mode !== state.mode) return false;
       if (p.oilSize && state.facet.size !== 'all' && p.oilSize !== state.facet.size) return false;
       return true;
     }
@@ -963,9 +961,10 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-mode]'), function (b) {
       b.addEventListener('click', function () {
-        var m = b.getAttribute('data-mode');
-        state.modes[m] = !state.modes[m];
-        b.setAttribute('aria-pressed', String(state.modes[m]));
+        state.mode = b.getAttribute('data-mode');
+        Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-mode]'), function (o) {
+          o.setAttribute('aria-pressed', String(o === b));
+        });
         draw();
         scrollToResults();
       });
@@ -1014,8 +1013,8 @@
       var params = null;
       try { params = new URLSearchParams(location.search); } catch (e) {}
       var urlMode = params && params.get('mode');
-      if (urlMode && state.modes.hasOwnProperty(urlMode)) {
-        Object.keys(state.modes).forEach(function (m) { state.modes[m] = m === urlMode; });
+      if (urlMode && document.querySelector('.cat-fbtn[data-mode="' + urlMode + '"]')) {
+        state.mode = urlMode;
         Array.prototype.forEach.call(document.querySelectorAll('.cat-fbtn[data-mode]'), function (o) {
           o.setAttribute('aria-pressed', String(o.getAttribute('data-mode') === urlMode));
         });

@@ -242,6 +242,7 @@ window.CATALOG = {
           ['shelflife', 'To confirm', 'A confirmar'],
           ['hscode', 'To confirm', 'A confirmar']
         ],
+        /* bulk only — same as sunflower and soybean oil */
         brands: [
           {
             id: 'bulk',
@@ -255,56 +256,6 @@ window.CATALOG = {
                 varieties: [
                   { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' },
                     img: null, alt: { en: 'Peanut oil in bulk (photo coming soon)', es: 'Aceite de maní a granel (foto próximamente)' }, pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'hadete',
-            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
-            sizes: [
-              {
-                id: '500',
-                label: { en: '500 ml', es: '500 ml' },
-                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
-                varieties: [
-                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' },
-                    img: null, alt: { en: 'Bottle of Hadeté peanut oil (photo coming soon)', es: 'Botella de aceite de maní Hadeté (foto próximamente)' },
-                    pdf: null }
-                ]
-              },
-              {
-                id: '250',
-                label: { en: '250 ml', es: '250 ml' },
-                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
-                varieties: [
-                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' },
-                    img: null, alt: { en: 'Bottle of Hadeté peanut oil (photo coming soon)', es: 'Botella de aceite de maní Hadeté (foto próximamente)' },
-                    pdf: null }
-                ]
-              }
-            ]
-          },
-          {
-            id: 'retail',
-            label: { en: 'Private label', es: 'Marca privada' },
-            sizes: [
-              {
-                id: '500',
-                label: { en: '500 ml', es: '500 ml' },
-                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
-                img: null, alt: { en: 'Unlabelled 500 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 500 ml sin etiquetar, lista para tu marca (foto próximamente)' },
-                varieties: [
-                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
-                ]
-              },
-              {
-                id: '250',
-                label: { en: '250 ml', es: '250 ml' },
-                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
-                img: null, alt: { en: 'Unlabelled 250 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 250 ml sin etiquetar, lista para tu marca (foto próximamente)' },
-                varieties: [
-                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
                 ]
               }
             ]
@@ -349,57 +300,140 @@ window.CATALOG = {
     {
       id: 'greenolives',
       line: 'oils',
-      archived: true,
-      pdf: '/docs/green-olives.pdf',
-      spec: true,
-      img: 'prod-aceitunas',
-      alt: { en: 'Jar of Hadeté green olives in brine', es: 'Frasco de aceitunas verdes Hadeté en salmuera' },
       name: { en: 'Green olives in brine', es: 'Aceitunas verdes en salmuera' },
-      sci: 'Olea europaea · Arauco',
-      key: { en: 'Arauco variety', es: 'Variedad Arauco' },
-      bulk: [
-        ['origin', 'San Juan', 'San Juan'],
-        ['variety', 'Arauco', 'Arauco'],
-        ['calibre', 'To confirm', 'A confirmar'],
-        ['brine', 'To confirm', 'A confirmar'],
-        ['bulk', 'To confirm', 'A confirmar'],
-        ['hscode', '2005.70', '2005.70']
-      ],
-      retail: [
-        ['origin', 'San Juan', 'San Juan'],
-        ['variety', 'Arauco', 'Arauco'],
-        ['netweight', '350 g', '350 g'],
-        ['drainedweight', 'To confirm', 'A confirmar'],
-        ['unitspercase', 'To confirm', 'A confirmar'],
-        ['shelflife', 'To confirm', 'A confirmar']
-      ]
+      /* same brand → size → variety pattern as the oils. The one real photo
+         and PDF this product had before (prod-aceitunas, green-olives.pdf)
+         are the Hadeté-brand jar — bulk and private label don't have their
+         own collateral yet */
+      variants: {
+        genus: 'Olea europaea',
+        specCommon: [
+          ['calibre', 'To confirm', 'A confirmar'],
+          ['brine', 'To confirm', 'A confirmar'],
+          ['drainedweight', 'To confirm', 'A confirmar'],
+          ['unitspercase', 'To confirm', 'A confirmar'],
+          ['shelflife', 'To confirm', 'A confirmar'],
+          ['hscode', '2005.70', '2005.70']
+        ],
+        brands: [
+          {
+            id: 'bulk',
+            label: { en: 'Bulk', es: 'Granel' },
+            sizes: [
+              {
+                id: 'bulk',
+                label: { en: 'Bulk', es: 'Granel' },
+                rowKey: 'bulk',
+                netweight: { en: 'To confirm', es: 'A confirmar' },
+                varieties: [
+                  { id: 'arauco', name: { en: 'Arauco', es: 'Arauco' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' },
+                    img: null, alt: { en: 'Arauco green olives in bulk (photo coming soon)', es: 'Aceitunas verdes Arauco a granel (foto próximamente)' }, pdf: null }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'hadete',
+            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
+            sizes: [
+              {
+                id: '350g',
+                label: { en: '350 g', es: '350 g' },
+                netweight: { en: '350 g jar', es: 'Frasco de 350 g' },
+                varieties: [
+                  { id: 'arauco', name: { en: 'Arauco', es: 'Arauco' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' },
+                    img: 'prod-aceitunas', alt: { en: 'Jar of Hadeté green olives in brine', es: 'Frasco de aceitunas verdes Hadeté en salmuera' },
+                    pdf: '/docs/green-olives.pdf' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'retail',
+            label: { en: 'Private label', es: 'Marca privada' },
+            sizes: [
+              {
+                id: '350g',
+                label: { en: '350 g', es: '350 g' },
+                netweight: { en: '350 g jar', es: 'Frasco de 350 g' },
+                img: null, alt: { en: 'Unlabelled 350 g jar, ready for your own label (photo coming soon)', es: 'Frasco de 350 g sin etiquetar, listo para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'arauco', name: { en: 'Arauco', es: 'Arauco' }, origin: { en: 'San Juan, Argentina', es: 'San Juan, Argentina' }, pdf: null }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       id: 'raisins',
       line: 'nuts',
-      archived: true,
-      pdf: '/docs/raisins.pdf',
-      spec: true,
-      img: 'prod-pasas',
-      alt: { en: 'Pouch of Hadeté sun-dried raisins', es: 'Bolsa de pasas de uva Hadeté secadas al sol' },
       name: { en: 'Sun-dried raisins', es: 'Pasas de uva secadas al sol' },
-      sci: 'Vitis vinifera · Flame seedless, Sultanina',
-      key: { en: 'Sun-dried', es: 'Secado al sol' },
-      bulk: [
-        ['origin', 'San Juan — Tulum and Zonda', 'San Juan — Tulum y Zonda'],
-        ['drying', 'Sun-dried, no added sugar', 'Secado al sol, sin azúcar agregada'],
-        ['grades', 'Jumbo · Medium · Small', 'Jumbo · Medium · Small'],
-        ['bulk', '10 kg cartons', 'Cajas de 10 kg'],
-        ['hscode', '0806.20', '0806.20']
-      ],
-      retail: [
-        ['origin', 'San Juan — Tulum and Zonda', 'San Juan — Tulum y Zonda'],
-        ['addedsugar', 'None', 'Sin agregado'],
-        ['netweight', '1 kg pouch', 'Bolsa de 1 kg'],
-        ['unitspercase', 'To confirm', 'A confirmar'],
-        ['shelflife', '12 months', '12 meses'],
-        ['storage', 'Below 18 °C', 'Por debajo de 18 °C']
-      ]
+      variants: {
+        genus: 'Vitis vinifera',
+        specCommon: [
+          ['drying', 'Sun-dried', 'Secado al sol'],
+          ['grades', 'Jumbo · Medium · Small', 'Jumbo · Medium · Small'],
+          ['addedsugar', 'None', 'Sin agregado'],
+          ['unitspercase', 'To confirm', 'A confirmar'],
+          ['shelflife', '12 months', '12 meses'],
+          ['storage', 'Below 18 °C', 'Por debajo de 18 °C'],
+          ['hscode', '0806.20', '0806.20']
+        ],
+        brands: [
+          {
+            id: 'bulk',
+            label: { en: 'Bulk', es: 'Granel' },
+            sizes: [
+              {
+                id: 'bulk',
+                label: { en: 'Bulk', es: 'Granel' },
+                rowKey: 'bulk',
+                netweight: { en: '10 kg cartons', es: 'Cajas de 10 kg' },
+                varieties: [
+                  { id: 'raisins', name: { en: 'Flame Seedless & Sultanina', es: 'Flame Seedless y Sultanina' },
+                    origin: { en: 'San Juan — Tulum and Zonda, Argentina', es: 'San Juan — Tulum y Zonda, Argentina' },
+                    img: null, alt: { en: 'Sun-dried raisins in bulk (photo coming soon)', es: 'Pasas de uva a granel (foto próximamente)' }, pdf: null }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'hadete',
+            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
+            sizes: [
+              {
+                id: '1kg',
+                label: { en: '1 kg', es: '1 kg' },
+                netweight: { en: '1 kg pouch', es: 'Bolsa de 1 kg' },
+                varieties: [
+                  { id: 'raisins', name: { en: 'Flame Seedless & Sultanina', es: 'Flame Seedless y Sultanina' },
+                    origin: { en: 'San Juan — Tulum and Zonda, Argentina', es: 'San Juan — Tulum y Zonda, Argentina' },
+                    img: 'prod-pasas', alt: { en: 'Pouch of Hadeté sun-dried raisins', es: 'Bolsa de pasas de uva Hadeté secadas al sol' },
+                    pdf: '/docs/raisins.pdf' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'retail',
+            label: { en: 'Private label', es: 'Marca privada' },
+            sizes: [
+              {
+                id: '1kg',
+                label: { en: '1 kg', es: '1 kg' },
+                netweight: { en: '1 kg pouch', es: 'Bolsa de 1 kg' },
+                img: null, alt: { en: 'Unlabelled 1 kg pouch, ready for your own label (photo coming soon)', es: 'Bolsa de 1 kg sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'raisins', name: { en: 'Flame Seedless & Sultanina', es: 'Flame Seedless y Sultanina' },
+                    origin: { en: 'San Juan — Tulum and Zonda, Argentina', es: 'San Juan — Tulum y Zonda, Argentina' }, pdf: null }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       id: 'pecan',

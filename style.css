@@ -1259,6 +1259,11 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     grid-template-areas:"sidebar content";column-gap:32px;
     align-items:start}
   .cat-list{margin-top:20px}
+  /* extra top padding so the input lines up with the sidebar's first filter
+     button, not the search row's own top edge — the sidebar has a heading
+     ("Cómo comprar", height + 10px gap) above that button that this column
+     has no equivalent of */
+  .cat-search-row{padding-top:27px}
   .cat-sidebar{display:flex !important;position:sticky;top:0;z-index:40;
     max-height:calc(100vh - 16px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}

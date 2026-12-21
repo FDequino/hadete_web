@@ -1084,11 +1084,13 @@ picture{display:contents}
    containing block is genuinely as tall as the whole product list. */
 .cat-content{grid-area:content;min-width:0}
 
-/* top:78px — the fixed header's own height (site.js keeps it pinned here
-   via data-no-tuck, rather than letting it hide on scroll like other
-   pages), so this is a reliable constant to offset against instead of a
-   gap that shifts depending on the header's show/hide state. */
-.cat-search-row{position:sticky;top:78px;z-index:50;
+/* top:94px — the fixed header's own 78px height plus a 16px breather, so
+   the search bar/sidebar don't sit flush against the header's bottom
+   edge once stuck. Safe to leave empty (not opaque-covered): the header
+   no longer tucks away on this page (data-no-tuck, read by site.js), so
+   it's a reliable constant and that gap is always just page background,
+   never scrolled-past content peeking through. */
+.cat-search-row{position:sticky;top:94px;z-index:50;
   background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
@@ -1265,8 +1267,8 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
      .cat-fbtn's min-height) instead of the 44px mobile tap-target size */
   .cat-search-row input{height:40px;min-height:40px}
   .cat-search-row{padding-top:27px}
-  .cat-sidebar{display:flex !important;position:sticky;top:78px;z-index:40;
-    max-height:calc(100vh - 94px);overflow-y:auto;
+  .cat-sidebar{display:flex !important;position:sticky;top:94px;z-index:40;
+    max-height:calc(100vh - 110px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
   .cat-sidebar::-webkit-scrollbar{width:6px}
   .cat-sidebar::-webkit-scrollbar-track{background:transparent}

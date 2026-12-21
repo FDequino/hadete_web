@@ -1084,14 +1084,20 @@ picture{display:contents}
    containing block is genuinely as tall as the whole product list. */
 .cat-content{grid-area:content;min-width:0}
 
-/* top:94px — the fixed header's own 78px height plus a 16px breather, so
-   the search bar/sidebar don't sit flush against the header's bottom
-   edge once stuck. Safe to leave empty (not opaque-covered): the header
-   no longer tucks away on this page (data-no-tuck, read by site.js), so
-   it's a reliable constant and that gap is always just page background,
-   never scrolled-past content peeking through. */
+/* the 16px breather between the header's bottom edge and the sticky
+   search bar/sidebar (top:94px, 78px header + 16px) is NOT empty by
+   itself — the grid keeps scrolling underneath at its own pace, so
+   without this opaque strip, card photos show through right there as
+   they pass. Same tone as the header/search bar (#F7F3EC) so it reads
+   as one continuous band rather than a visible seam. */
+.cat-top-gap{position:fixed;left:0;right:0;top:78px;height:16px;z-index:60;
+  background:#F7F3EC;pointer-events:none}
+
+/* solid, not translucent+blurred — the old frosted look still let a
+   faint ghost of scrolled card photos bleed through its own padding,
+   right above the input, the same spot this has been fixed twice over */
 .cat-search-row{position:sticky;top:94px;z-index:50;
-  background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  background:#F7F3EC;
   border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
   border:1px solid var(--rule);color:var(--negro);font-family:var(--serif);font-size:16px;

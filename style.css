@@ -1084,7 +1084,13 @@ picture{display:contents}
    containing block is genuinely as tall as the whole product list. */
 .cat-content{grid-area:content;min-width:0}
 
-.cat-search-row{position:sticky;top:78px;z-index:50;
+/* top:0, not 78px — the site header hides itself on scroll-down
+   (site.js tucks .site via transform), so a fixed 78px offset left an
+   empty band once it tucked, with scrolled-past cards showing through
+   above the search bar. At top:0 the header (z-index 100, opaque once
+   scrolled) simply paints over this row while visible; nothing is left
+   floating above it once the header tucks away. */
+.cat-search-row{position:sticky;top:0;z-index:50;
   background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
@@ -1253,8 +1259,8 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
     grid-template-areas:"sidebar content";column-gap:32px;
     align-items:start}
   .cat-list{margin-top:20px}
-  .cat-sidebar{display:flex !important;position:sticky;top:78px;
-    max-height:calc(100vh - 94px);overflow-y:auto;
+  .cat-sidebar{display:flex !important;position:sticky;top:0;z-index:40;
+    max-height:calc(100vh - 16px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
   .cat-sidebar::-webkit-scrollbar{width:6px}
   .cat-sidebar::-webkit-scrollbar-track{background:transparent}

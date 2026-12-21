@@ -1090,7 +1090,15 @@ picture{display:contents}
    above the search bar. At top:0 the header (z-index 100, opaque once
    scrolled) simply paints over this row while visible; nothing is left
    floating above it once the header tucks away. */
-.cat-search-row{position:sticky;top:0;z-index:50;
+/* a thin, always-opaque strip fixed at the very top — not tied to the
+   site header's own show/hide (site.js tucks it on scroll), so there is
+   always a small visual breather above the sticky search bar/sidebar
+   instead of either one sitting flush against the browser edge or, if
+   the header happens to be tucked, scrolled-past cards showing through */
+.cat-top-gap{position:fixed;top:0;left:0;right:0;height:14px;z-index:45;
+  background:var(--arena);pointer-events:none}
+
+.cat-search-row{position:sticky;top:12px;z-index:50;
   background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
@@ -1263,9 +1271,12 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
      button, not the search row's own top edge — the sidebar has a heading
      ("Cómo comprar", height + 10px gap) above that button that this column
      has no equivalent of */
+  /* same height as the filter buttons beside it (those are 40px via
+     .cat-fbtn's min-height) instead of the 44px mobile tap-target size */
+  .cat-search-row input{height:40px;min-height:40px}
   .cat-search-row{padding-top:27px}
-  .cat-sidebar{display:flex !important;position:sticky;top:0;z-index:40;
-    max-height:calc(100vh - 16px);overflow-y:auto;
+  .cat-sidebar{display:flex !important;position:sticky;top:12px;z-index:40;
+    max-height:calc(100vh - 24px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
   .cat-sidebar::-webkit-scrollbar{width:6px}
   .cat-sidebar::-webkit-scrollbar-track{background:transparent}

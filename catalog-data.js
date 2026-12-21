@@ -25,6 +25,7 @@ window.CATALOG = {
      with the rest of the site; Spanish comes from DICT.es's l.* at render
      time. The rest are new and get their Spanish added to DICT.es as l.<key>. */
   LABELS_EN: {
+    category: 'Category',
     origin: 'Origin',
     acidity: 'Free acidity',
     extraction: 'Extraction',
@@ -67,6 +68,10 @@ window.CATALOG = {
          `bulk`/`retail` rows, to drill down brand → size → variety. Only
          `oil` uses it today; the other eight keep the flat rows above. */
       variants: {
+        /* genus is the fixed half of the sci line; the variable half is
+           whatever each variety's own `name` says (varietal, or just
+           "<crop> oil" for a product with a single, un-varietal'd oil) */
+        genus: 'Olea europaea',
         /* rows true for every brand/size/variety combination — only origin
            and net weight change below, per variety and per size */
         specCommon: [
@@ -161,6 +166,210 @@ window.CATALOG = {
                   { id: 'arbosana', name: { en: 'Arbosana', es: 'Arbosana' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-arbosana-250.pdf' },
                   { id: 'koroneiki', name: { en: 'Koroneiki', es: 'Koroneiki' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-koroneiki-250.pdf' },
                   { id: 'blend', name: { en: 'Blend', es: 'Blend' }, origin: { en: 'La Rioja, Argentina', es: 'La Rioja, Argentina' }, pdf: '/docs/olive-oil-privada-blend-250.pdf' }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: 'sunfloweroil',
+      line: 'oils',
+      name: { en: 'Sunflower oil', es: 'Aceite de girasol' },
+      variants: {
+        genus: 'Helianthus annuus',
+        /* no lab data yet for this line — everything genuinely unconfirmed
+           stays "To confirm" rather than borrowing the olive oil numbers,
+           which are specific to that product and would not be true here */
+        specCommon: [
+          ['category', 'To confirm', 'A confirmar'],
+          ['extraction', 'To confirm', 'A confirmar'],
+          ['unitspercase', 'To confirm', 'A confirmar'],
+          ['shelflife', 'To confirm', 'A confirmar'],
+          ['hscode', 'To confirm', 'A confirmar']
+        ],
+        brands: [
+          {
+            id: 'hadete',
+            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
+                varieties: [
+                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Bottle of Hadeté sunflower oil (photo coming soon)', es: 'Botella de aceite de girasol Hadeté (foto próximamente)' },
+                    pdf: null }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
+                varieties: [
+                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Bottle of Hadeté sunflower oil (photo coming soon)', es: 'Botella de aceite de girasol Hadeté (foto próximamente)' },
+                    pdf: null }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'retail',
+            label: { en: 'Private label', es: 'Marca privada' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
+                img: null, alt: { en: 'Unlabelled 500 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 500 ml sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
+                img: null, alt: { en: 'Unlabelled 250 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 250 ml sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'sunfloweroil', name: { en: 'Sunflower oil', es: 'Aceite de girasol' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: 'peanutoil',
+      line: 'oils',
+      name: { en: 'Peanut oil', es: 'Aceite de maní' },
+      variants: {
+        genus: 'Arachis hypogaea',
+        specCommon: [
+          ['category', 'To confirm', 'A confirmar'],
+          ['extraction', 'To confirm', 'A confirmar'],
+          ['unitspercase', 'To confirm', 'A confirmar'],
+          ['shelflife', 'To confirm', 'A confirmar'],
+          ['hscode', 'To confirm', 'A confirmar']
+        ],
+        brands: [
+          {
+            id: 'hadete',
+            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
+                varieties: [
+                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Bottle of Hadeté peanut oil (photo coming soon)', es: 'Botella de aceite de maní Hadeté (foto próximamente)' },
+                    pdf: null }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
+                varieties: [
+                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Bottle of Hadeté peanut oil (photo coming soon)', es: 'Botella de aceite de maní Hadeté (foto próximamente)' },
+                    pdf: null }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'retail',
+            label: { en: 'Private label', es: 'Marca privada' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
+                img: null, alt: { en: 'Unlabelled 500 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 500 ml sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
+                img: null, alt: { en: 'Unlabelled 250 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 250 ml sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'peanutoil', name: { en: 'Peanut oil', es: 'Aceite de maní' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: 'soyoil',
+      line: 'oils',
+      name: { en: 'Soybean oil', es: 'Aceite de soja' },
+      variants: {
+        genus: 'Glycine max',
+        specCommon: [
+          ['category', 'To confirm', 'A confirmar'],
+          ['extraction', 'To confirm', 'A confirmar'],
+          ['unitspercase', 'To confirm', 'A confirmar'],
+          ['shelflife', 'To confirm', 'A confirmar'],
+          ['hscode', 'To confirm', 'A confirmar']
+        ],
+        brands: [
+          {
+            id: 'hadete',
+            label: { en: 'Hadeté brand', es: 'Marca Hadeté' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
+                varieties: [
+                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Bottle of Hadeté soybean oil (photo coming soon)', es: 'Botella de aceite de soja Hadeté (foto próximamente)' },
+                    pdf: null }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
+                varieties: [
+                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' },
+                    img: null, alt: { en: 'Bottle of Hadeté soybean oil (photo coming soon)', es: 'Botella de aceite de soja Hadeté (foto próximamente)' },
+                    pdf: null }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'retail',
+            label: { en: 'Private label', es: 'Marca privada' },
+            sizes: [
+              {
+                id: '500',
+                label: { en: '500 ml', es: '500 ml' },
+                netweight: { en: '500 ml bottle', es: 'Botella de 500 ml' },
+                img: null, alt: { en: 'Unlabelled 500 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 500 ml sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
+                ]
+              },
+              {
+                id: '250',
+                label: { en: '250 ml', es: '250 ml' },
+                netweight: { en: '250 ml bottle', es: 'Botella de 250 ml' },
+                img: null, alt: { en: 'Unlabelled 250 ml bottle, ready for your own label (photo coming soon)', es: 'Botella de 250 ml sin etiquetar, lista para tu marca (foto próximamente)' },
+                varieties: [
+                  { id: 'soyoil', name: { en: 'Soybean oil', es: 'Aceite de soja' }, origin: { en: 'Argentina', es: 'Argentina' }, pdf: null }
                 ]
               }
             ]
@@ -295,6 +504,84 @@ window.CATALOG = {
       ],
       retail: [
         ['origin', 'Salta · Jujuy · Tucumán', 'Salta · Jujuy · Tucumán'],
+        ['grade', 'Food grade', 'Grado alimentario'],
+        ['netweight', '500 g', '500 g'],
+        ['unitspercase', 'To confirm', 'A confirmar'],
+        ['shelflife', 'To confirm', 'A confirmar'],
+        ['storage', 'Cool and dry', 'Fresco y seco']
+      ]
+    },
+    {
+      id: 'lentil',
+      line: 'pulses',
+      spec: false,
+      img: null,
+      alt: { en: 'Pouch of Hadeté lentils (photo coming soon)', es: 'Bolsa de lentejas Hadeté (foto próximamente)' },
+      name: { en: 'Lentils', es: 'Lentejas' },
+      sci: 'Lens culinaris',
+      key: { en: 'Food grade', es: 'Grado alimentario' },
+      bulk: [
+        ['origin', 'Argentina', 'Argentina'],
+        ['grade', 'Food grade', 'Grado alimentario'],
+        ['calibre', 'To confirm', 'A confirmar'],
+        ['moisture', 'To confirm', 'A confirmar'],
+        ['bulk', 'To confirm', 'A confirmar'],
+        ['hscode', '0713.40', '0713.40']
+      ],
+      retail: [
+        ['origin', 'Argentina', 'Argentina'],
+        ['grade', 'Food grade', 'Grado alimentario'],
+        ['netweight', '500 g', '500 g'],
+        ['unitspercase', 'To confirm', 'A confirmar'],
+        ['shelflife', 'To confirm', 'A confirmar'],
+        ['storage', 'Cool and dry', 'Fresco y seco']
+      ]
+    },
+    {
+      id: 'chickpea',
+      line: 'pulses',
+      spec: false,
+      img: null,
+      alt: { en: 'Pouch of Hadeté chickpeas (photo coming soon)', es: 'Bolsa de garbanzos Hadeté (foto próximamente)' },
+      name: { en: 'Chickpeas', es: 'Garbanzos' },
+      sci: 'Cicer arietinum',
+      key: { en: 'Food grade', es: 'Grado alimentario' },
+      bulk: [
+        ['origin', 'Argentina', 'Argentina'],
+        ['grade', 'Food grade', 'Grado alimentario'],
+        ['calibre', 'To confirm', 'A confirmar'],
+        ['moisture', 'To confirm', 'A confirmar'],
+        ['bulk', 'To confirm', 'A confirmar'],
+        ['hscode', '0713.20', '0713.20']
+      ],
+      retail: [
+        ['origin', 'Argentina', 'Argentina'],
+        ['grade', 'Food grade', 'Grado alimentario'],
+        ['netweight', '500 g', '500 g'],
+        ['unitspercase', 'To confirm', 'A confirmar'],
+        ['shelflife', 'To confirm', 'A confirmar'],
+        ['storage', 'Cool and dry', 'Fresco y seco']
+      ]
+    },
+    {
+      id: 'pea',
+      line: 'pulses',
+      spec: false,
+      img: null,
+      alt: { en: 'Pouch of Hadeté peas (photo coming soon)', es: 'Bolsa de arvejas Hadeté (foto próximamente)' },
+      name: { en: 'Peas', es: 'Arvejas' },
+      sci: 'Pisum sativum',
+      key: { en: 'Food grade', es: 'Grado alimentario' },
+      bulk: [
+        ['origin', 'Argentina', 'Argentina'],
+        ['grade', 'Food grade', 'Grado alimentario'],
+        ['calibre', 'To confirm', 'A confirmar'],
+        ['moisture', 'To confirm', 'A confirmar'],
+        ['bulk', 'To confirm', 'A confirmar'],
+        ['hscode', '0713.10', '0713.10']
+      ],
+      retail: [
+        ['origin', 'Argentina', 'Argentina'],
         ['grade', 'Food grade', 'Grado alimentario'],
         ['netweight', '500 g', '500 g'],
         ['unitspercase', 'To confirm', 'A confirmar'],

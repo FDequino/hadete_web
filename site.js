@@ -648,6 +648,9 @@
     }
 
     function photoMarkup(img, alt) {
+      if (!img) {
+        return '<span class="cat-ph-pending">' + tt('cat.photo.pending', 'Photo coming soon') + '</span>';
+      }
       /* root-absolute: this same markup renders at both /catalog.html and
          /es/catalog.html, and a page-relative path would break on the second */
       var base = '/assets/r/' + img;
@@ -672,7 +675,7 @@
       }
       var quoteSubject = encodeURIComponent('Quote request — ' + p.name.en);
       return '<article class="cat-card" id="cat-' + p.id + '" data-line="' + p.line + '">' +
-        '<div class="cat-ph">' + photo(p) + '<span class="cat-tag">' + p.key[LANG] + '</span></div>' +
+        '<div class="cat-ph' + (p.img ? '' : ' cat-ph--none') + '">' + photo(p) + '<span class="cat-tag">' + p.key[LANG] + '</span></div>' +
         '<div class="cat-body">' +
           '<div class="cat-line">' + lineLabel(p.line) + '</div>' +
           '<h2>' + p.name[LANG] + '</h2>' +
@@ -709,7 +712,7 @@
             out.push({
               id: p.id + '-' + brand.id + '-' + variety.id + '-' + size.id,
               line: p.line,
-              spec: true,
+              spec: !!variety.pdf,
               pdf: variety.pdf,
               img: variety.img || size.img,
               alt: variety.alt || size.alt,
@@ -717,7 +720,7 @@
                 en: variety.name.en + ' — ' + brand.label.en + ', ' + size.label.en,
                 es: variety.name.es + ' — ' + brand.label.es + ', ' + size.label.es
               },
-              sci: 'Olea europaea · ' + variety.name.en,
+              sci: p.variants.genus + ' · ' + variety.name.en,
               key: variety.name,
               bulk: rows,
               retail: rows,
@@ -818,7 +821,7 @@
       }
       return '<a class="cat-detail-back" href="catalog.html" id="catDetailBack">&larr; ' + tt('cat.detail.back', 'Back to catalogue') + '</a>' +
         '<div class="cat-detail-in">' +
-          '<div class="cat-detail-ph">' + photoMarkup(p.img, p.alt[LANG]) + '</div>' +
+          '<div class="cat-detail-ph' + (p.img ? '' : ' cat-ph--none') + '">' + photoMarkup(p.img, p.alt[LANG]) + '</div>' +
           '<div class="cat-detail-body">' +
             '<div class="cat-line">' + lineLabel(p.line) + '</div>' +
             '<h1>' + p.name[LANG] + '</h1>' +

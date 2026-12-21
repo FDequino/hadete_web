@@ -196,6 +196,7 @@ window.I18N = {
       "l.grade": "Grado",
       "l.colour": "Valor de color",
       "l.cut": "Corte",
+      "l.category": "Categoría",
       "l.origin": "Origen",
       "l.acidity": "Acidez libre",
       "l.extraction": "Extracción",
@@ -419,6 +420,7 @@ window.I18N = {
       "cat.sidebar.size": "Tamaño del aceite",
       "cat.sidebar.toggle": "Filtros",
       "cat.detail.back": "Volver al catálogo",
+      "cat.photo.pending": "Foto próximamente",
       "cat.facet.all": "Todas",
       "cat.facet.hadete": "Marca Hadeté"
     }

@@ -6,6 +6,10 @@
   var burger = document.getElementById('burger');
 
   var alwaysSolid = header.dataset.alwaysSolid === 'true';
+  /* the catalogue's sticky search bar/sidebar need the header's height to be
+     a constant they can offset against — letting it tuck away on scroll (like
+     every other page) kept leaving a gap or a mismatched patch above them */
+  var noTuck = header.dataset.noTuck === 'true';
   var lastY = window.scrollY, acc = 0, tucked = false;
   function onScroll() {
     var y = Math.max(0, window.scrollY);
@@ -18,7 +22,7 @@
     if ((d > 0) !== (acc > 0)) acc = 0;
     acc += d;
 
-    if (!header.classList.contains('open')) {
+    if (!noTuck && !header.classList.contains('open')) {
       if (y <= 420 && tucked) { tucked = false; header.classList.remove('hidden'); acc = 0; }
       else if (!tucked && acc > 160 && y > 420) { tucked = true; header.classList.add('hidden'); acc = 0; }
       else if (tucked && acc < -110) { tucked = false; header.classList.remove('hidden'); acc = 0; }

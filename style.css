@@ -1084,21 +1084,11 @@ picture{display:contents}
    containing block is genuinely as tall as the whole product list. */
 .cat-content{grid-area:content;min-width:0}
 
-/* top:0, not 78px — the site header hides itself on scroll-down
-   (site.js tucks .site via transform), so a fixed 78px offset left an
-   empty band once it tucked, with scrolled-past cards showing through
-   above the search bar. At top:0 the header (z-index 100, opaque once
-   scrolled) simply paints over this row while visible; nothing is left
-   floating above it once the header tucks away. */
-/* a thin, always-opaque strip fixed at the very top — not tied to the
-   site header's own show/hide (site.js tucks it on scroll), so there is
-   always a small visual breather above the sticky search bar/sidebar
-   instead of either one sitting flush against the browser edge or, if
-   the header happens to be tucked, scrolled-past cards showing through */
-.cat-top-gap{position:fixed;top:0;left:0;right:0;height:14px;z-index:45;
-  background:var(--arena);pointer-events:none}
-
-.cat-search-row{position:sticky;top:12px;z-index:50;
+/* top:78px — the fixed header's own height (site.js keeps it pinned here
+   via data-no-tuck, rather than letting it hide on scroll like other
+   pages), so this is a reliable constant to offset against instead of a
+   gap that shifts depending on the header's show/hide state. */
+.cat-search-row{position:sticky;top:78px;z-index:50;
   background:rgba(247,243,236,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--rule);padding:14px 0}
 .cat-search-row input{width:100%;padding:12px 14px;min-height:44px;background:#fff;
@@ -1275,8 +1265,8 @@ body.cat-page{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
      .cat-fbtn's min-height) instead of the 44px mobile tap-target size */
   .cat-search-row input{height:40px;min-height:40px}
   .cat-search-row{padding-top:27px}
-  .cat-sidebar{display:flex !important;position:sticky;top:12px;z-index:40;
-    max-height:calc(100vh - 24px);overflow-y:auto;
+  .cat-sidebar{display:flex !important;position:sticky;top:78px;z-index:40;
+    max-height:calc(100vh - 94px);overflow-y:auto;
     scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
   .cat-sidebar::-webkit-scrollbar{width:6px}
   .cat-sidebar::-webkit-scrollbar-track{background:transparent}
